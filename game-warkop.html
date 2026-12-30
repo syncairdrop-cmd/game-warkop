@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game Warkop — Portal Game</title>
+<meta name="description" content="Game Warkop: bangun warung kopimu, layani pelanggan lucu semalaman, hadapi preman, hujan, nobar, dan jadi viral lewat influencer!">
+<meta name="theme-color" content="#1b2340">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M18 38h56v10c0 20-12 32-28 32S18 68 18 48z' fill='%23ffb340' stroke='%233a2417' stroke-width='6'/%3E%3Cpath d='M74 44h6a10 10 0 0 1 0 20h-8' fill='none' stroke='%233a2417' stroke-width='6'/%3E%3Cpath d='M34 26c0-6 8-6 8-12M52 26c0-6 8-6 8-12' fill='none' stroke='%23fff6e5' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap"></noscript>
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#3a2417; --cream:#fff6e5; --cream2:#ffe9c4; --amber:#ffb340; --orange:#f2703f;
+  --teal:#2ec4b6; --pink:#ff8fab; --green:#7bc950; --red:#ef476f; --blue:#4ea8de;
+  --navy:#141b36; --navy2:#232c52; --gold:#ffd166;
+  --shadow:0 6px 0 var(--ink);
+  --font-display:"Fredoka","Baloo 2","Comic Sans MS",ui-rounded,system-ui,sans-serif;
+  --font-body:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font-body); color:var(--cream); min-height:100dvh;
+  background:
+    radial-gradient(900px 500px at 85% -10%, #35427a 0%, transparent 60%),
+    radial-gradient(700px 420px at -10% 30%, #2a2f5e 0%, transparent 55%),
+    linear-gradient(180deg,var(--navy) 0%,var(--navy2) 55%,#2d2a55 100%);
+  overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--font-display);margin:0}
+.wrap{max-width:880px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.view{display:none}
+.view.on{display:block;animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes floatUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-46px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+.clay{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--shadow),inset 0 -6px 0 rgba(58,36,23,.08),inset 0 3px 0 #fff}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:10px 20px;border:3px solid var(--ink);border-radius:16px;background:var(--amber);color:var(--ink);
+  font-family:var(--font-display);font-weight:600;font-size:17px;box-shadow:0 5px 0 var(--ink);
+  transition:transform .08s,box-shadow .08s;text-decoration:none;user-select:none;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.big{font-size:20px;padding:14px 28px;border-radius:18px;min-height:58px}
+.btn.orange{background:var(--orange);color:#fff}
+.btn.teal{background:var(--teal);color:#07332e}
+.btn.pink{background:var(--pink);color:#571c2e}
+.btn.green{background:var(--green);color:#1e3d0c}
+.btn.cream{background:var(--cream)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,246,229,.14);border:2.5px solid rgba(255,246,229,.35);
+  border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;min-height:38px}
+.chip b{color:var(--gold)}
+.portal-head{text-align:center;padding:18px 0 6px;position:relative}
+.moon{position:absolute;right:6px;top:2px;width:52px;height:52px;animation:bob 5s ease-in-out infinite}
+.logo-cup{width:92px;height:92px;margin:0 auto;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 0 rgba(0,0,0,.3))}
+.game-title{font-size:clamp(40px,9vw,64px);font-weight:700;letter-spacing:.5px;line-height:1.02;
+  color:var(--gold);text-shadow:0 4px 0 var(--ink),0 8px 0 rgba(0,0,0,.35)}
+.game-sub{font-weight:800;color:#cfd6ff;margin:8px auto 0;max-width:520px;font-size:16px}
+.portal-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:16px 0 4px}
+.google-btn{background:#fff;color:#3c4043;font-family:var(--font-body);font-weight:800;font-size:15px}
+.google-btn svg{width:20px;height:20px;flex:none}
+.portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:560px){.portal-grid{gap:12px}.chip{font-size:12.5px;padding:5px 9px;min-height:34px}.icon-btn{min-width:44px;min-height:44px;font-size:18px}.hud{gap:6px}}
+.game-card{padding:14px;text-align:center;position:relative;overflow:hidden}
+.game-card .art{height:118px;display:flex;align-items:flex-end;justify-content:center}
+.game-card .art svg{max-height:118px;max-width:100%}
+.game-card h3{font-size:21px;margin-top:8px}
+.game-card p{margin:4px 0 12px;font-weight:700;font-size:13.5px;color:#7a5c44;line-height:1.35}
+.game-card.main{grid-column:1/-1;background:linear-gradient(180deg,#fff3d6,#ffe3ae)}
+.game-card.main .art{height:150px}
+.game-card.main .art svg{max-height:150px}
+.game-card.main h3{font-size:27px}
+.badge-soon{position:absolute;top:14px;right:-32px;transform:rotate(35deg);background:var(--red);color:#fff;
+  font-family:var(--font-display);font-weight:600;font-size:13px;padding:5px 38px;border:2.5px solid var(--ink);z-index:2}
+.game-card.soon{filter:saturate(.55)}
+.game-card.soon .art{opacity:.75}
+.stars-row{font-size:18px;letter-spacing:2px;color:#e8a013}
+.ad-slot{margin:20px auto 0;max-width:560px;min-height:64px;border:2.5px dashed rgba(255,246,229,.4);border-radius:16px;
+  display:flex;align-items:center;justify-content:center;color:rgba(255,246,229,.65);font-weight:800;font-size:13px;
+  background:rgba(255,246,229,.05);text-align:center;padding:10px}
+.portal-foot{text-align:center;margin-top:16px;color:#aab3e8;font-weight:700;font-size:13.5px;line-height:1.6}
+.portal-foot button{background:none;border:none;color:var(--gold);font-weight:900;font-size:13.5px;padding:12px 6px;min-height:44px}
+.setup-card{max-width:520px;margin:26px auto;padding:24px 22px;text-align:center}
+.setup-card h2{font-size:28px}
+.setup-card p{font-weight:700;color:#7a5c44;line-height:1.5}
+.name-input{width:100%;min-height:58px;border:3px solid var(--ink);border-radius:16px;background:#fff;
+  font-family:var(--font-display);font-size:21px;font-weight:600;text-align:center;color:var(--ink);
+  padding:10px 14px;box-shadow:inset 0 3px 0 rgba(58,36,23,.12);outline:none}
+.name-input:focus{border-color:var(--orange)}
+.name-ideas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.name-ideas button{min-height:44px;padding:8px 14px;border-radius:999px;border:2.5px solid var(--ink);
+  background:var(--cream2);font-weight:900;color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.name-ideas button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.hud .spacer{flex:1}
+.icon-btn{min-width:48px;min-height:48px;border-radius:14px;border:3px solid var(--ink);background:var(--cream);
+  color:var(--ink);font-size:20px;box-shadow:0 4px 0 var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:6px 10px}
+.icon-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.icon-btn.off{opacity:.5}
+.clock-chip{background:var(--ink);color:var(--gold);border-color:#000;font-family:var(--font-display);font-size:17px}
+.scene-box{border:3px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:#1d2750;position:relative}
+.scene-box svg{display:block;width:100%;height:auto}
+.buff-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.buff{background:#3d348b;border:2.5px solid var(--ink);border-radius:999px;padding:6px 12px;font-weight:900;font-size:13px;box-shadow:0 3px 0 var(--ink)}
+.buff.good{background:#2e7d4f}.buff.bad{background:#9d3b54}.buff.warn{background:#b97a1e}
+.cust-zone{margin-top:14px}
+.cust-zone h3{font-size:17px;color:var(--cream);margin-bottom:8px}
+.cust-row{display:flex;gap:12px;flex-wrap:wrap;min-height:196px}
+.cust{flex:1 1 128px;max-width:185px;padding:10px 8px 12px;text-align:center;position:relative;transition:transform .15s}
+.cust .bubble{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:6px 6px 7px;position:relative;margin-bottom:9px;min-height:66px}
+.cust .bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fff;
+  border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.cust .order-name{font-family:var(--font-display);font-weight:600;font-size:14.5px;line-height:1.15}
+.cust .order-price{font-weight:900;color:#b97a1e;font-size:13px}
+.cust .patience{height:11px;border:2.5px solid var(--ink);border-radius:999px;background:#f3e2c7;overflow:hidden;margin-top:6px}
+.cust .patience i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#a5dd6b);border-radius:999px;transition:width .25s linear}
+.cust.angry .patience i{background:linear-gradient(90deg,var(--red),#ff8fab)}
+.cust .face{width:76px;height:88px;margin:2px auto 0;animation:bob 2.6s ease-in-out infinite}
+.cust.angry .face{animation:shake .4s ease-in-out infinite}
+.cust .cname{font-weight:900;font-size:13px;margin-top:2px}
+.cust .hearts{color:var(--red);font-size:12px;letter-spacing:1px;min-height:15px}
+.cust .serve-btn{width:100%;min-height:46px;font-size:15px;padding:8px 6px}
+.cust.leaving{opacity:.45;filter:grayscale(.7)}
+.cust.special{outline:3px dashed var(--gold);outline-offset:-8px}
+.empty-seats{flex:1;display:flex;align-items:center;justify-content:center;color:#aab3e8;font-weight:800;
+  border:2.5px dashed rgba(255,246,229,.35);border-radius:20px;min-height:150px;padding:16px;text-align:center}
+.float-txt{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-family:var(--font-display);
+  font-weight:700;color:#2e7d4f;font-size:19px;pointer-events:none;animation:floatUp 1.1s ease-out both;z-index:5;white-space:nowrap;
+  text-shadow:0 2px 0 #fff}
+.menu-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.menu-item{display:flex;align-items:center;gap:7px;background:rgba(255,246,229,.12);border:2.5px solid rgba(255,246,229,.3);
+  border-radius:14px;padding:7px 11px;font-weight:800;font-size:13.5px;min-height:44px}
+.menu-item svg{width:26px;height:26px;flex:none}
+.menu-item.locked{opacity:.45}
+.menu-item .stok{color:var(--gold)}
+.menu-item .stok.low{color:#ff8fab}
+.action-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:560px){.action-row{grid-template-columns:repeat(2,1fr)}}
+.action-row .btn{font-size:15.5px;padding:10px 6px}
+.overlay{position:fixed;inset:0;background:rgba(10,13,32,.72);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.overlay.on{display:flex}
+.sheet{background:var(--cream);color:var(--ink);width:100%;max-width:640px;max-height:92dvh;overflow-y:auto;
+  border:3px solid var(--ink);border-bottom:none;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:sheetUp .3s ease both}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:640px){.overlay{align-items:center;padding:18px}.sheet{border-radius:26px;border-bottom:3px solid var(--ink);box-shadow:var(--shadow)}}
+.sheet h2{font-size:25px;text-align:center}
+.sheet .sub{text-align:center;font-weight:700;color:#7a5c44;margin:6px 0 14px;line-height:1.45}
+.sheet .close-x{float:right;min-width:44px;min-height:44px}
+.shop-list{display:flex;flex-direction:column;gap:10px}
+.shop-item{display:flex;gap:12px;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:12px}
+.shop-item .ic{width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--cream2);
+  border:2.5px solid var(--ink);border-radius:14px;font-size:26px}
+.shop-item .ic svg{width:38px;height:38px}
+.shop-item .info{flex:1;min-width:0}
+.shop-item .info b{font-family:var(--font-display);font-weight:600;font-size:16.5px;display:block}
+.shop-item .info span{font-weight:700;font-size:13px;color:#7a5c44;line-height:1.35;display:block}
+.shop-item .pips{color:#e8a013;font-size:13px;letter-spacing:2px}
+.shop-item .buy{min-height:48px;font-size:14.5px;padding:8px 13px;white-space:nowrap}
+.event-art{width:150px;height:150px;margin:4px auto 2px;animation:bob 2.8s ease-in-out infinite}
+.event-art svg{width:100%;height:100%}
+.choice-col{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.choice-col .btn{justify-content:flex-start;text-align:left;font-size:16px;line-height:1.3;padding:13px 16px}
+.choice-col .btn small{display:block;font-family:var(--font-body);font-weight:800;font-size:13px;opacity:.85}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.report-cell{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:12px;text-align:center}
+.report-cell .num{font-family:var(--font-display);font-weight:700;font-size:23px}
+.report-cell .lbl{font-weight:800;font-size:12.5px;color:#7a5c44}
+.rank-row{display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:10px 14px;margin-bottom:8px;font-weight:800}
+.rank-row.me{background:#ffe3ae;outline:3px solid var(--orange)}
+.rank-row .pos{font-family:var(--font-display);font-weight:700;font-size:18px;width:34px;text-align:center}
+.rank-row .who{flex:1;min-width:0}
+.rank-row .who small{display:block;color:#7a5c44;font-weight:700}
+.mission-row{display:flex;gap:10px;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:12px;margin-bottom:10px}
+.mission-row .info{flex:1}
+.mission-row .bar{height:12px;border:2.5px solid var(--ink);border-radius:999px;background:#f3e2c7;overflow:hidden;margin-top:6px}
+.mission-row .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#7fe3d4)}
+.swatch-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.swatch{width:52px;height:52px;border-radius:16px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);position:relative}
+.swatch.on::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:24px;font-weight:900;text-shadow:0 2px 0 var(--ink)}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(90px);
+  background:var(--ink);color:var(--cream);border:3px solid var(--gold);border-radius:16px;padding:12px 18px;
+  font-weight:900;z-index:90;opacity:0;visibility:hidden;transition:transform .3s ease,opacity .3s ease,visibility .3s;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+.daily-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:14px 0}
+.daily-cell{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:9px 2px;text-align:center;font-weight:900;font-size:12px}
+.daily-cell .amt{font-family:var(--font-display);font-size:13.5px;display:block;margin-top:2px}
+.daily-cell.done{background:#d9f2c4}
+.daily-cell.today{background:#ffe3ae;outline:3px solid var(--orange)}
+#boot-error{display:none;max-width:480px;margin:60px auto;padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+  <!-- ============ PORTAL ============ -->
+  <section class="view on" id="view-portal">
+    <div class="portal-head">
+      <svg class="moon" viewBox="0 0 60 60" aria-hidden="true"><path d="M42 6a24 24 0 1 0 12 34A27 27 0 0 1 42 6z" fill="#ffd166" stroke="#3a2417" stroke-width="3"/></svg>
+      <div class="logo-cup" id="logo-cup" aria-hidden="true"></div>
+      <h1 class="game-title">Game Warkop</h1>
+      <p class="game-sub">Bangun warung kopimu, layani pelanggan lucu semalaman, dan jadi warkop paling viral di kampung!</p>
+    </div>
+
+    <div class="portal-top">
+      <button class="btn google-btn" id="btn-google" type="button">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+        <span id="google-label">Masuk dengan Google</span>
+      </button>
+      <span class="chip" id="portal-money" style="display:none">Uang <b>Rp0</b></span>
+      <span class="chip" id="portal-level" style="display:none">Level <b>1</b></span>
+      <button class="btn pink" id="btn-daily" type="button" style="display:none">🎁 Hadiah Harian</button>
+    </div>
+
+    <div class="portal-grid">
+      <div class="clay game-card main">
+        <div class="art" id="art-warkop"></div>
+        <h3>Game Warkop</h3>
+        <div class="stars-row" id="portal-stars">★★★★★</div>
+        <p id="portal-warkop-desc">Jualan kopi &amp; indomie dari jam 18.00 sampai 02.00. Ada preman, hujan, nobar bola, sampai influencer viral!</p>
+        <button class="btn orange big" id="btn-play" type="button">▶ Main Sekarang</button>
+      </div>
+      <div class="clay game-card soon">
+        <div class="badge-soon">Coming Soon</div>
+        <div class="art" id="art-bimbel"></div>
+        <h3>Game Bimbel</h3>
+        <p>Kelola tempat les, ajari murid-murid lucu sampai juara kelas.</p>
+        <button class="btn cream" type="button" disabled>Segera Hadir</button>
+      </div>
+      <div class="clay game-card soon">
+        <div class="badge-soon">Coming Soon</div>
+        <div class="art" id="art-bengkel"></div>
+        <h3>Game Bengkel</h3>
+        <p>Perbaiki motor pelanggan, ganti oli, tambal ban, naik level.</p>
+        <button class="btn cream" type="button" disabled>Segera Hadir</button>
+      </div>
+      <div class="clay game-card soon">
+        <div class="badge-soon">Coming Soon</div>
+        <div class="art" id="art-ternak"></div>
+        <h3>Game Ternak</h3>
+        <p>Pelihara ayam &amp; kambing lucu, panen telur tiap pagi.</p>
+        <button class="btn cream" type="button" disabled>Segera Hadir</button>
+      </div>
+      <div class="clay game-card" style="display:flex;flex-direction:column;justify-content:center">
+        <h3>Peringkat Warkop</h3>
+        <p>Lihat warkop siapa yang paling laris dan paling viral minggu ini.</p>
+        <button class="btn teal" id="btn-rank-portal" type="button">Lihat Peringkat</button>
+        <button class="btn cream" id="btn-share-portal" type="button" style="margin-top:10px">Bagikan Game</button>
+      </div>
+    </div>
+
+    <!-- SLOT IKLAN 1: banner kecil bawah portal. Ganti isi div ini dengan kode AdSense. -->
+    <div class="ad-slot" id="ad-portal">Ruang iklan — banner kecil di sini</div>
+
+    <div class="portal-foot">
+      Main santai, tanpa judi, ramah semua umur.<br>
+      <button type="button" id="btn-how">Cara Main</button> ·
+      <button type="button" id="btn-reset">Mulai Ulang dari Awal</button>
+    </div>
+  </section>
+
+  <!-- ============ SETUP NAMA ============ -->
+  <section class="view" id="view-setup">
+    <div class="clay setup-card">
+      <div class="event-art" id="setup-art"></div>
+      <h2>Namai Warkopmu!</h2>
+      <p>Nama ini akan terpampang di papan kayu warkopmu dan dilihat semua pelanggan. Pilih yang paling keren!</p>
+      <input class="name-input" id="input-name" maxlength="22" placeholder="Contoh: Kopi Senja" autocomplete="off">
+      <div class="name-ideas" id="name-ideas"></div>
+      <button class="btn orange big" id="btn-start-night" type="button" style="width:100%">Buka Warkop Malam Ini</button>
+      <button class="btn cream" id="btn-setup-back" type="button" style="width:100%;margin-top:10px">Kembali ke Portal</button>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section class="view" id="view-game">
+    <div class="hud">
+      <span class="chip clock-chip" id="hud-clock">18.00</span>
+      <span class="chip" id="hud-night">Malam ke-1</span>
+      <span class="chip">💰 <b id="hud-money">Rp0</b></span>
+      <span class="chip" id="hud-rating">⭐ 3,5</span>
+      <span class="chip" id="hud-level">Level 1</span>
+      <span class="spacer"></span>
+      <button class="icon-btn off" id="btn-music" type="button" title="Musik latar" aria-label="Musik latar">🎵</button>
+      <button class="icon-btn off" id="btn-santai" type="button" title="Mode santai" aria-label="Mode santai">🐢</button>
+      <button class="icon-btn" id="btn-pause" type="button" title="Jeda" aria-label="Jeda">⏸️</button>
+      <button class="icon-btn" id="btn-home" type="button" title="Ke portal" aria-label="Ke portal">🏠</button>
+    </div>
+    <div class="scene-box" id="scene-box"></div>
+    <div class="buff-row" id="buff-row"></div>
+
+    <div class="cust-zone">
+      <h3>🧑‍🤝‍🧑 Pelanggan — ketuk Layani sebelum kesabaran habis!</h3>
+      <div class="cust-row" id="cust-row"></div>
+    </div>
+
+    <div class="menu-strip" id="menu-strip" aria-label="Menu dan stok"></div>
+
+    <div class="action-row">
+      <button class="btn orange" id="btn-shop" type="button">🛠️ Upgrade</button>
+      <button class="btn teal" id="btn-stock" type="button">📦 Beli Stok</button>
+      <button class="btn pink" id="btn-missions" type="button">🎯 Misi</button>
+      <button class="btn green" id="btn-decor" type="button">🎨 Dekorasi</button>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="overlay"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="clay" id="boot-error">
+  <h2>Waduh, ada yang macet 😅</h2>
+  <p style="font-weight:700;color:#7a5c44">Coba muat ulang halamannya ya.</p>
+  <button class="btn orange" type="button" onclick="location.reload()">Muat Ulang</button>
+</div>
+<noscript><div style="text-align:center;padding:40px 20px;font-weight:800">Game Warkop butuh JavaScript. Aktifkan JavaScript di browsermu ya!</div></noscript>
+<script>
+"use strict";
+/* ============================================================
+   GAME WARKOP — satu file statis, siap hosting di mana saja.
+   - Progres tersimpan di localStorage browser pemain.
+   - Tombol Google masih tampilan; sambungkan Firebase Auth
+     di fungsi loginGoogle() saat deploy.
+   - Slot iklan: #ad-portal dan #ad-report, isi kode AdSense.
+   ============================================================ */
+window.addEventListener("error",function(){
+  if(!window.__gameBooted){var e=document.getElementById("boot-error");if(e)e.style.display="block";}
+});
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rp(n){return "Rp"+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function irnd(a,b){return Math.floor(rnd(a,b+1))}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+
+/* ---------------- data menu ---------------- */
+var CATS={kopi:"Bubuk Kopi",mie:"Mie Instan",gorengan:"Gorengan",minuman:"Bahan Minuman",lauk:"Lauk & Sate"};
+var MENU=[
+ {id:"kopi_hitam",name:"Kopi Hitam",price:5000,cat:"kopi",level:1,icon:"cup",color:"#6f4e37"},
+ {id:"gorengan",name:"Gorengan",price:2000,cat:"gorengan",level:1,icon:"fritter",color:"#e8a013"},
+ {id:"es_teh",name:"Es Teh",price:4000,cat:"minuman",level:1,icon:"glass",color:"#c97b2d"},
+ {id:"kopi_susu",name:"Kopi Susu",price:8000,cat:"kopi",level:2,icon:"cup",color:"#b08968"},
+ {id:"indomie",name:"Indomie Telur",price:12000,cat:"mie",level:3,icon:"bowl",color:"#f2703f"},
+ {id:"nasi_kucing",name:"Nasi Kucing",price:6000,cat:"lauk",level:4,icon:"plate",color:"#7bc950"},
+ {id:"sate_usus",name:"Sate Usus",price:5000,cat:"lauk",level:5,icon:"skewer",color:"#9d5c3b"},
+ {id:"stmj",name:"STMJ",price:10000,cat:"minuman",level:6,icon:"glass",color:"#e8dcc3"},
+ {id:"kopi_jos",name:"Kopi Jos",price:9000,cat:"kopi",level:7,icon:"cup",color:"#3a2417"},
+ {id:"nyemek",name:"Indomie Nyemek",price:15000,cat:"mie",level:8,icon:"bowl",color:"#ef476f",secret:true}
+];
+function menuById(id){for(var i=0;i<MENU.length;i++)if(MENU[i].id===id)return MENU[i];return MENU[0]}
+function unlockedMenu(){return MENU.filter(function(m){return S.level>=m.level})}
+
+/* ---------------- data upgrade ---------------- */
+var UPGRADES=[
+ {id:"bangku",name:"Bangku Panjang",icon:"🪑",max:5,base:40000,desc:"+1 kursi pelanggan tiap level. Makin ramai!"},
+ {id:"meja",name:"Meja Kayu",icon:"🪵",max:3,base:60000,desc:"Pelanggan lebih betah, kesabaran +15%."},
+ {id:"tenda",name:"Tenda & Atap",icon:"⛺",max:3,base:90000,desc:"Hujan deras tetap ramai, bangku luar aman."},
+ {id:"lampu",name:"Lampu Terang",icon:"💡",max:3,base:50000,desc:"Warkop makin kinclong, rating naik lebih cepat."},
+ {id:"etalase",name:"Etalase Kaca",icon:"🪟",max:3,base:80000,desc:"Gorengan terlihat menggoda, harga jual +5%."},
+ {id:"wifi",name:"WiFi Gratis",icon:"📶",max:2,base:120000,desc:"Mahasiswa betah nongkrong & bawa teman."},
+ {id:"tv",name:"TV Nobar Bola",icon:"📺",max:2,base:150000,desc:"Malam nobar makin meledak ramainya."},
+ {id:"kipas",name:"Kipas Angin",icon:"🌀",max:2,base:45000,desc:"Sejuk! Kesabaran pelanggan +10%."},
+ {id:"kompor",name:"Kompor Jos",icon:"🔥",max:3,base:70000,desc:"Masak lebih cepat, tip pelanggan +20%."},
+ {id:"karyawan",name:"Anak Warkop",icon:"🧑‍🍳",max:3,base:200000,desc:"Karyawan bantu melayani otomatis. Gaji Rp25rb/malam."}
+];
+function upgCost(u){return Math.round(u.base*Math.pow(1.9,S.upgrades[u.id]||0)/1000)*1000}
+
+/* ---------------- pelanggan tetap & tipe ---------------- */
+var REGULARS=[
+ {id:"haji",name:"Pak Haji",type:"bapak",fav:"kopi_hitam",patience:1.3,tip:1.2,line:"Kopi pahit seperti biasa ya."},
+ {id:"ojol",name:"Mas Ojol",type:"ojol",fav:"indomie",patience:.55,tip:1.8,line:"Buruan bang, ada orderan!"},
+ {id:"mhs",name:"Raka Mahasiswa",type:"mahasiswa",fav:"kopi_susu",patience:1.6,tip:.8,line:"Nugas di sini aja deh."},
+ {id:"ibu",name:"Bu Sari",type:"ibu",fav:"gorengan",patience:1.1,tip:1.1,line:"Gorengannya buat anak-anak."},
+ {id:"nongkrong",name:"Dimas",type:"nongkrong",fav:"es_teh",patience:1.4,tip:1,line:"Nongkrong dulu lah."},
+ {id:"satpam",name:"Pak Satpam",type:"bapak",fav:"kopi_jos",patience:1.2,tip:1.3,line:"Jaga malam butuh kopi jos."}
+];
+var GENERIC=[
+ {name:"Mas Bro",type:"nongkrong"},{name:"Mbak Ayu",type:"ibu"},{name:"Pak RT",type:"bapak"},
+ {name:"Bang Gojek",type:"ojol"},{name:"Sinta",type:"mahasiswa"},{name:"Pak Guru",type:"bapak"},
+ {name:"Mbak Kasir",type:"ibu"},{name:"Fajar",type:"mahasiswa"},{name:"Om Brewok",type:"bapak"},
+ {name:"Nadia",type:"nongkrong"},{name:"Mas Kurir",type:"ojol"},{name:"Bu Warteg",type:"ibu"}
+];
+var HARI=["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
+var DAILY_REWARDS=[20000,30000,40000,60000,80000,120000,200000];
+var NPC_WARKOP=[
+ {name:"Warkop Pojok Senja",owner:"Bang Udin"},{name:"Kopi Darat 88",owner:"Mbak Rina"},
+ {name:"Warkop Begadang",owner:"Pak Haji Slamet"},{name:"Kopi Klotok Mbah Wir",owner:"Mbah Wir"},
+ {name:"Warkop Anak Rantau",owner:"Mas Dedi"},{name:"Kopi Senja Berkah",owner:"Bu Tini"},
+ {name:"Warkop Tikungan",owner:"Bang Jali"}
+];
+
+/* ---------------- state ---------------- */
+var SAVE_KEY="gameWarkopSaveV1";
+function freshState(){return{
+  name:"",money:75000,level:1,xp:0,rating:3.5,night:1,totalServed:0,totalEarned:0,bestNight:0,
+  upgrades:{},decor:{tenda:"#f2703f",lampuHias:false,poster:false},
+  stock:{kopi:25,mie:12,gorengan:30,minuman:20,lauk:10},
+  loyalty:{},viral:0,sepi:0,utangTotal:0,
+  daily:{last:"",streak:0},weekly:{week:0,served:0,claimed:false},
+  santai:false,musik:false,google:false,started:false
+}}
+var S=freshState();
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var raw=localStorage.getItem(SAVE_KEY);if(raw){var d=JSON.parse(raw);var f=freshState();
+  for(var k in f)if(d[k]!==undefined)f[k]=d[k];S=f;}}catch(e){}}
+function xpNeed(){return 40+S.level*35}
+function seats(){return 3+(S.upgrades.bangku||0)}
+function priceMult(){return 1+(S.rating-3)*0.06+((S.upgrades.etalase||0)*0.05)+((S.decor.lampuHias?0.03:0)+(S.decor.poster?0.03:0))}
+
+/* ---------------- SVG: ikon menu ---------------- */
+function menuIcon(m,size){
+  var c=m.color,ink="#3a2417",s=size||40;
+  var body="";
+  if(m.icon==="cup")body='<path d="M10 16h20v4c0 8-4.5 13-10 13S10 28 10 20z" fill="'+c+'" stroke="'+ink+'" stroke-width="2.5"/><path d="M30 19h3a4.5 4.5 0 0 1 0 9h-3.5" fill="none" stroke="'+ink+'" stroke-width="2.5"/><path d="M16 11c0-3 4-3 4-6M24 11c0-3 4-3 4-6" fill="none" stroke="#b08968" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="20" cy="36" rx="11" ry="2.6" fill="#ffe9c4" stroke="'+ink+'" stroke-width="2"/>';
+  else if(m.icon==="glass")body='<path d="M12 8h16l-2 26a3 3 0 0 1-3 2.6h-6A3 3 0 0 1 14 34z" fill="#dff3ff" stroke="'+ink+'" stroke-width="2.5"/><path d="M13.4 16h13.2L25 33H15z" fill="'+c+'"/><rect x="17" y="19" width="6" height="6" rx="1.5" fill="#fff" opacity=".85" transform="rotate(12 20 22)"/><path d="M24 4l-3 12" stroke="#ef476f" stroke-width="3" stroke-linecap="round"/>';
+  else if(m.icon==="bowl")body='<path d="M5 18h30c0 9-6 15-15 15S5 27 5 18z" fill="#fff6e5" stroke="'+ink+'" stroke-width="2.5"/><path d="M7 18c4-4 8 2 13-2s9 2 13 2" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="13" r="5" fill="#fff" stroke="'+ink+'" stroke-width="2"/><circle cx="27" cy="13" r="2.2" fill="#ffb340"/><path d="M12 12c0-3 4-3 4-6M20 11c0-3 4-3 4-6" fill="none" stroke="#b08968" stroke-width="2.5" stroke-linecap="round"/>';
+  else if(m.icon==="fritter")body='<circle cx="15" cy="24" r="9" fill="'+c+'" stroke="'+ink+'" stroke-width="2.5"/><circle cx="26" cy="20" r="8" fill="#f2b64f" stroke="'+ink+'" stroke-width="2.5"/><circle cx="20" cy="30" r="7.5" fill="#d98e1e" stroke="'+ink+'" stroke-width="2.5"/><circle cx="13" cy="21" r="1.6" fill="#8a5a12"/><circle cx="27" cy="17" r="1.6" fill="#8a5a12"/><path d="M30 8c2 3 5 3 6 0-3-1-5 0-6 0z" fill="#7bc950" stroke="'+ink+'" stroke-width="2"/>';
+  else if(m.icon==="skewer")body='<path d="M8 34L30 10" stroke="#b08968" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="27" r="5" fill="'+c+'" stroke="'+ink+'" stroke-width="2.2"/><circle cx="20" cy="21" r="5" fill="#b5764a" stroke="'+ink+'" stroke-width="2.2"/><circle cx="26" cy="15" r="5" fill="'+c+'" stroke="'+ink+'" stroke-width="2.2"/><path d="M11 24c2 1 4 1 6 0M17 18c2 1 4 1 6 0" stroke="#5e3a22" stroke-width="2" fill="none"/>';
+  else body='<ellipse cx="20" cy="27" rx="15" ry="6" fill="#fff6e5" stroke="'+ink+'" stroke-width="2.5"/><path d="M9 25c2-8 7-12 11-12s9 4 11 12z" fill="#7bc950" stroke="'+ink+'" stroke-width="2.5"/><path d="M20 13c0-3 2-5 5-6" fill="none" stroke="#4e8c2f" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="21" r="2" fill="#fff" opacity=".8"/>';
+  return '<svg viewBox="0 0 40 40" width="'+s+'" height="'+s+'" aria-hidden="true">'+body+'</svg>';
+}
+function cupLogo(){
+  return '<svg viewBox="0 0 100 100" width="92" height="92" aria-hidden="true">'
+  +'<path d="M32 30c0-7 9-7 9-14M52 30c0-7 9-7 9-14" fill="none" stroke="#fff6e5" stroke-width="6" stroke-linecap="round"/>'
+  +'<path d="M16 40h58v8c0 22-13 34-29 34S16 70 16 48z" fill="#ffb340" stroke="#3a2417" stroke-width="5"/>'
+  +'<path d="M74 46h5a11 11 0 0 1 0 22h-7" fill="none" stroke="#3a2417" stroke-width="5"/>'
+  +'<circle cx="35" cy="58" r="4" fill="#3a2417"/><circle cx="55" cy="58" r="4" fill="#3a2417"/>'
+  +'<path d="M38 68c4 4 10 4 14 0" fill="none" stroke="#3a2417" stroke-width="4" stroke-linecap="round"/>'
+  +'<circle cx="27" cy="66" r="4.5" fill="#ff8fab"/><circle cx="63" cy="66" r="4.5" fill="#ff8fab"/></svg>';
+}
+
+/* ---------------- SVG: karakter chibi ---------------- */
+var SKINS=["#ffd9b3","#f2c094","#d99a63","#b5764a"];
+var SHIRTS=["#f2703f","#2ec4b6","#4ea8de","#ff8fab","#7bc950","#ffd166","#9b7ede","#ef476f"];
+function chibi(type,seed,mood){
+  seed=seed||0; mood=mood||"happy";
+  var skin=SKINS[seed%SKINS.length], shirt=SHIRTS[(seed*3+1)%SHIRTS.length], ink="#3a2417";
+  var hair="",extra="",body="";
+  if(type==="ibu"){
+    var hijab=pick2(["#ff8fab","#9b7ede","#2ec4b6","#ffd166"],seed);
+    hair='<path d="M20 46c0-20 9-30 20-30s20 10 20 30c0 10-3 16-6 20H26c-3-4-6-10-6-20z" fill="'+hijab+'" stroke="'+ink+'" stroke-width="3"/>'
+        +'<ellipse cx="40" cy="42" rx="14.5" ry="15.5" fill="'+skin+'"/>';
+    body='<path d="M22 96c0-14 8-22 18-22s18 8 18 22z" fill="'+hijab+'" stroke="'+ink+'" stroke-width="3"/>';
+  }else if(type==="ojol"){
+    hair='<path d="M18 40a22 22 0 0 1 44 0l0 4H18z" fill="#2fbf71" stroke="'+ink+'" stroke-width="3"/>'
+        +'<rect x="16" y="40" width="48" height="7" rx="3.5" fill="#1e8c52" stroke="'+ink+'" stroke-width="3"/>'
+        +'<circle cx="40" cy="42" r="17" fill="'+skin+'"/>';
+    body='<path d="M20 96c0-15 9-24 20-24s20 9 20 24z" fill="#2fbf71" stroke="'+ink+'" stroke-width="3"/>'
+        +'<path d="M40 72v24" stroke="'+ink+'" stroke-width="3"/><rect x="27" y="80" width="26" height="7" rx="3" fill="#ffd166" stroke="'+ink+'" stroke-width="2.2"/>';
+  }else if(type==="bapak"){
+    hair='<circle cx="40" cy="42" r="18" fill="'+skin+'"/>'
+        +'<path d="M24 34a18 18 0 0 1 32 0l-2-9a20 12 0 0 0-28 0z" fill="#2b2118" stroke="'+ink+'" stroke-width="2.6"/>'
+        +'<path d="M31 54c3 3 15 3 18 0-2 5-16 5-18 0z" fill="#2b2118"/>'; /* kumis */
+    body='<path d="M18 96c0-16 10-25 22-25s22 9 22 25z" fill="'+shirt+'" stroke="'+ink+'" stroke-width="3"/>'
+        +'<path d="M33 71l7 8 7-8" fill="none" stroke="'+ink+'" stroke-width="2.6"/>';
+  }else if(type==="mahasiswa"){
+    hair='<circle cx="40" cy="42" r="18" fill="'+skin+'"/>'
+        +'<path d="M22 40c-1-13 8-20 18-20s19 7 18 20c-4-7-9-9-18-9s-14 2-18 9z" fill="#3a2a1c" stroke="'+ink+'" stroke-width="2.6"/>'
+        +'<circle cx="32" cy="44" r="6.5" fill="none" stroke="'+ink+'" stroke-width="2.4"/><circle cx="48" cy="44" r="6.5" fill="none" stroke="'+ink+'" stroke-width="2.4"/><path d="M38.5 44h3" stroke="'+ink+'" stroke-width="2.4"/>';
+    body='<path d="M19 96c0-15 9-24 21-24s21 9 21 24z" fill="'+shirt+'" stroke="'+ink+'" stroke-width="3"/>'
+        +'<rect x="30" y="80" width="20" height="13" rx="2.5" fill="#fff6e5" stroke="'+ink+'" stroke-width="2.4"/><path d="M40 80v13" stroke="'+ink+'" stroke-width="2"/>';
+  }else if(type==="preman"){
+    hair='<circle cx="40" cy="42" r="18" fill="'+skin+'"/>'
+        +'<path d="M22 38c0-12 8-18 18-18s18 6 18 18l-6-3c-8-3-16-3-24 0z" fill="#1c1c22" stroke="'+ink+'" stroke-width="2.6"/>'
+        +'<rect x="24" y="40" width="13" height="9" rx="4" fill="#1c1c22"/><rect x="43" y="40" width="13" height="9" rx="4" fill="#1c1c22"/><path d="M37 43h6" stroke="#1c1c22" stroke-width="3"/>';
+    body='<path d="M17 96c0-17 10-26 23-26s23 9 23 26z" fill="#33333d" stroke="'+ink+'" stroke-width="3"/>'
+        +'<path d="M30 72c3 7 17 7 20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="79" r="3.4" fill="#ffd166" stroke="'+ink+'" stroke-width="2"/>';
+  }else if(type==="vlogger"){
+    hair='<circle cx="40" cy="42" r="18" fill="'+skin+'"/>'
+        +'<path d="M22 42c-2-14 8-22 18-22s20 8 18 22c-3-9-8-13-18-13s-15 4-18 13z" fill="#7a4a21" stroke="'+ink+'" stroke-width="2.6"/>'
+        +'<path d="M24 30a18 18 0 0 1 32 0" fill="none" stroke="#ef476f" stroke-width="5" stroke-linecap="round"/>';
+    body='<path d="M19 96c0-15 9-24 21-24s21 9 21 24z" fill="#ef476f" stroke="'+ink+'" stroke-width="3"/>'
+        +'<rect x="50" y="66" width="24" height="17" rx="4" fill="#33333d" stroke="'+ink+'" stroke-width="2.6"/><circle cx="62" cy="74.5" r="5" fill="#4ea8de" stroke="#fff" stroke-width="2"/><circle cx="70" cy="70" r="2" fill="#ef476f"/>';
+  }else if(type==="satpol"){
+    hair='<circle cx="40" cy="42" r="18" fill="'+skin+'"/>'
+        +'<path d="M22 36a18 14 0 0 1 36 0z" fill="#5b7a3a" stroke="'+ink+'" stroke-width="2.6"/><rect x="20" y="34" width="40" height="6" rx="3" fill="#47602c" stroke="'+ink+'" stroke-width="2.6"/>';
+    body='<path d="M18 96c0-16 10-25 22-25s22 9 22 25z" fill="#6d8f47" stroke="'+ink+'" stroke-width="3"/>'
+        +'<rect x="27" y="78" width="11" height="8" rx="2" fill="#ffd166" stroke="'+ink+'" stroke-width="2"/>';
+  }else{ /* nongkrong */
+    hair='<circle cx="40" cy="42" r="18" fill="'+skin+'"/>'
+        +'<path d="M23 36a18 16 0 0 1 34 0l4 3H19z" fill="'+shirt+'" stroke="'+ink+'" stroke-width="2.6"/>';
+    body='<path d="M19 96c0-15 9-24 21-24s21 9 21 24z" fill="'+shirt+'" stroke="'+ink+'" stroke-width="3"/>'
+        +'<circle cx="40" cy="84" r="6" fill="#fff6e5" stroke="'+ink+'" stroke-width="2.2"/>';
+  }
+  var eyes,mouth;
+  if(mood==="angry"){
+    eyes='<path d="M27 41l7 3M53 41l-7 3" stroke="'+ink+'" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="47" r="2.6" fill="'+ink+'"/><circle cx="48" cy="47" r="2.6" fill="'+ink+'"/>';
+    mouth='<path d="M35 58c3-3 7-3 10 0" fill="none" stroke="'+ink+'" stroke-width="2.8" stroke-linecap="round"/>';
+  }else if(mood==="love"){
+    eyes='<path d="M32 49c-4-4-1-9 2-6 3-3 6 2 2 6l-2 2z" fill="#ef476f"/><path d="M48 49c-4-4-1-9 2-6 3-3 6 2 2 6l-2 2z" fill="#ef476f" transform="translate(-4 0)"/>';
+    mouth='<path d="M34 55c3 4 9 4 12 0" fill="none" stroke="'+ink+'" stroke-width="2.8" stroke-linecap="round"/>';
+  }else{
+    eyes='<circle cx="32" cy="45" r="3.4" fill="'+ink+'"/><circle cx="48" cy="45" r="3.4" fill="'+ink+'"/><circle cx="33.2" cy="43.8" r="1.2" fill="#fff"/><circle cx="49.2" cy="43.8" r="1.2" fill="#fff"/>';
+    mouth='<path d="M34 54c3 4 9 4 12 0" fill="none" stroke="'+ink+'" stroke-width="2.8" stroke-linecap="round"/>';
+  }
+  var cheeks='<circle cx="26" cy="52" r="3.6" fill="#ff8fab" opacity=".75"/><circle cx="54" cy="52" r="3.6" fill="#ff8fab" opacity=".75"/>';
+  var face=(type==="preman")?cheeks+mouth:eyes+cheeks+mouth;
+  return '<svg viewBox="0 0 80 98" width="100%" height="100%" aria-hidden="true">'+body+hair+face+'</svg>';
+}
+function pick2(arr,seed){return arr[Math.abs(seed)%arr.length]}
+
+/* ---------------- SVG: seni portal ---------------- */
+function portalArt(kind){
+  var ink="#3a2417";
+  if(kind==="warkop")return '<svg viewBox="0 0 320 170" aria-hidden="true">'
+    +'<path d="M40 62 L160 22 L280 62 L268 78 L52 78z" fill="#f2703f" stroke="'+ink+'" stroke-width="4"/>'
+    +'<path d="M52 78h216v74H52z" fill="#ffe9c4" stroke="'+ink+'" stroke-width="4"/>'
+    +'<rect x="92" y="34" width="136" height="30" rx="8" fill="#8a5a33" stroke="'+ink+'" stroke-width="4"/>'
+    +'<text x="160" y="55" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="#fff6e5">WARKOP</text>'
+    +'<rect x="70" y="104" width="180" height="16" rx="5" fill="#b5764a" stroke="'+ink+'" stroke-width="3.5"/>'
+    +'<path d="M84 120v26M236 120v26" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/>'
+    +'<circle cx="112" cy="94" r="13" fill="#ffd9b3" stroke="'+ink+'" stroke-width="3"/><path d="M99 92a13 12 0 0 1 26 0l3 2H96z" fill="#2ec4b6" stroke="'+ink+'" stroke-width="2.6"/>'
+    +'<circle cx="160" cy="94" r="13" fill="#f2c094" stroke="'+ink+'" stroke-width="3"/><path d="M147 90c0-9 6-13 13-13s13 4 13 13c-4-5-22-5-26 0z" fill="#3a2a1c"/>'
+    +'<circle cx="208" cy="94" r="13" fill="#ffd9b3" stroke="'+ink+'" stroke-width="3"/><path d="M195 94c0-11 6-16 13-16s13 5 13 16c0 5-2 8-3 10h-20c-1-2-3-5-3-10z" fill="#ff8fab" stroke="'+ink+'" stroke-width="2.6"/>'
+    +'<path d="M128 100h14v3c0 6-3 9-7 9s-7-3-7-9z" fill="#ffb340" stroke="'+ink+'" stroke-width="2.6"/>'
+    +'<path d="M182 100h14v3c0 6-3 9-7 9s-7-3-7-9z" fill="#6f4e37" stroke="'+ink+'" stroke-width="2.6"/>'
+    +'<circle cx="66" cy="46" r="7" fill="#ffd166" stroke="'+ink+'" stroke-width="3"/><circle cx="254" cy="46" r="7" fill="#ffd166" stroke="'+ink+'" stroke-width="3"/>'
+    +'<path d="M66 53v10M254 53v10" stroke="'+ink+'" stroke-width="3"/></svg>';
+  if(kind==="bimbel")return '<svg viewBox="0 0 200 140" aria-hidden="true">'
+    +'<rect x="30" y="26" width="140" height="92" rx="10" fill="#2e7d4f" stroke="'+ink+'" stroke-width="4"/>'
+    +'<path d="M48 52h60M48 72h84M48 92h44" stroke="#fff6e5" stroke-width="6" stroke-linecap="round"/>'
+    +'<path d="M138 44l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#ffd166" stroke="'+ink+'" stroke-width="2.6"/>'
+    +'<path d="M62 118l-8 16M138 118l8 16" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/></svg>';
+  if(kind==="bengkel")return '<svg viewBox="0 0 200 140" aria-hidden="true">'
+    +'<circle cx="52" cy="104" r="22" fill="#33333d" stroke="'+ink+'" stroke-width="4"/><circle cx="52" cy="104" r="9" fill="#cfd6ff" stroke="'+ink+'" stroke-width="3"/>'
+    +'<circle cx="152" cy="104" r="22" fill="#33333d" stroke="'+ink+'" stroke-width="4"/><circle cx="152" cy="104" r="9" fill="#cfd6ff" stroke="'+ink+'" stroke-width="3"/>'
+    +'<path d="M52 104 L86 62h34l32 42M86 62l16 42M120 62l-18 42" fill="none" stroke="#f2703f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+    +'<path d="M128 50h22M138 50l14 54" stroke="'+ink+'" stroke-width="6" stroke-linecap="round"/>'
+    +'<rect x="66" y="52" width="34" height="11" rx="5.5" fill="#33333d" stroke="'+ink+'" stroke-width="3"/></svg>';
+  return '<svg viewBox="0 0 200 140" aria-hidden="true">'
+    +'<ellipse cx="100" cy="84" rx="52" ry="38" fill="#fff6e5" stroke="'+ink+'" stroke-width="4"/>'
+    +'<circle cx="84" cy="76" r="11" fill="#33333d"/><circle cx="122" cy="96" r="9" fill="#33333d"/><circle cx="112" cy="66" r="7" fill="#33333d"/>'
+    +'<circle cx="148" cy="58" r="21" fill="#fff6e5" stroke="'+ink+'" stroke-width="4"/>'
+    +'<ellipse cx="156" cy="66" rx="11" ry="8" fill="#ff8fab" stroke="'+ink+'" stroke-width="3"/>'
+    +'<circle cx="152" cy="66" r="2" fill="'+ink+'"/><circle cx="160" cy="66" r="2" fill="'+ink+'"/>'
+    +'<circle cx="141" cy="52" r="3" fill="'+ink+'"/><path d="M132 42l-8-10M158 40l4-12" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>'
+    +'<path d="M72 118v12M128 118v12" stroke="'+ink+'" stroke-width="6" stroke-linecap="round"/>'
+    +'<path d="M48 74c-8 2-12 10-10 18" fill="none" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/></svg>';
+}
+</script>
+<script>
+/* ---------------- SVG: adegan warkop (upgrade terlihat) ---------------- */
+function sceneSVG(){
+  var ink="#3a2417", up=S.upgrades, tenda=S.decor.tenda;
+  var stage=S.level>=7?3:(S.level>=4?2:1);
+  var name=esc((S.name||"Warkop Kita").slice(0,22));
+  var stars="";
+  for(var i=0;i<26;i++){var sx=(i*137)%640+8,sy=(i*53)%86+8;
+    stars+='<circle cx="'+sx+'" cy="'+sy+'" r="'+(1.4+(i%3)*0.7)+'" fill="#fff6e5" style="animation:twinkle '+(2+(i%4))+'s ease-in-out infinite"/>';}
+  var wall=stage===1?"#ffe9c4":(stage===2?"#ffe3ae":"#ffd9a0");
+  var wallX=stage===1?150:(stage===2?110:80), wallW=640-wallX*2;
+  var s='<svg viewBox="0 0 640 300" role="img" aria-label="Warkop '+name+'">';
+  s+='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2750"/><stop offset="1" stop-color="#3a3a6e"/></linearGradient></defs>';
+  s+='<rect width="640" height="300" fill="url(#sky)"/>'+stars;
+  s+='<path d="M586 26a26 26 0 1 0 13 37A29 29 0 0 1 586 26z" fill="#ffd166" stroke="'+ink+'" stroke-width="3"/>';
+  if(G&&G.weather==="hujan"){
+    s+='<g stroke="#8fc7ff" stroke-width="3" stroke-linecap="round" opacity=".75">';
+    for(var r=0;r<34;r++){var rx=(r*61)%640,ry=(r*37)%210;s+='<path d="M'+rx+' '+ry+'l-7 16"/>';}
+    s+='</g><ellipse cx="120" cy="34" rx="66" ry="20" fill="#454a75"/><ellipse cx="330" cy="24" rx="80" ry="22" fill="#3c4068"/>';
+  }
+  /* gedung tetangga siluet */
+  s+='<g fill="#252c52"><rect x="0" y="120" width="70" height="150"/><rect x="578" y="104" width="62" height="166"/></g>'
+    +'<g fill="#ffd166" opacity=".85"><rect x="14" y="140" width="12" height="14"/><rect x="38" y="168" width="12" height="14"/><rect x="596" y="128" width="12" height="14"/><rect x="596" y="160" width="12" height="14"/></g>';
+  /* tanah */
+  s+='<rect x="0" y="262" width="640" height="38" fill="#4a3a5e"/><rect x="0" y="262" width="640" height="7" fill="#5d4a75"/>';
+  /* dinding warkop */
+  s+='<rect x="'+wallX+'" y="118" width="'+wallW+'" height="146" rx="8" fill="'+wall+'" stroke="'+ink+'" stroke-width="4"/>';
+  if(stage===3)s+='<rect x="'+(wallX+14)+'" y="132" width="'+(wallW-28)+'" height="52" rx="6" fill="#fff3d6" stroke="'+ink+'" stroke-width="3" opacity=".8"/>';
+  /* atap / tenda */
+  if((up.tenda||0)>0||stage>1){
+    s+='<path d="M'+(wallX-34)+' 122 L320 62 L'+(640-wallX+34)+' 122 L'+(640-wallX+16)+' 140 L'+(wallX-16)+' 140z" fill="'+tenda+'" stroke="'+ink+'" stroke-width="4"/>';
+    s+='<g fill="#fff6e5" opacity=".9">';
+    for(var t=0;t<9;t++){var tx=wallX-6+t*((wallW+12)/8);s+='<circle cx="'+tx+'" cy="140" r="9"/>';}
+    s+='</g>';
+  }else{
+    s+='<path d="M'+(wallX-20)+' 122 L320 76 L'+(640-wallX+20)+' 122 L'+(640-wallX+4)+' 136 L'+(wallX-4)+' 136z" fill="'+tenda+'" stroke="'+ink+'" stroke-width="4"/>';
+  }
+  /* papan nama kayu */
+  var signW=Math.max(190,Math.min(380,name.length*15+44));
+  s+='<g><rect x="'+(320-signW/2)+'" y="84" width="'+signW+'" height="42" rx="10" fill="#8a5a33" stroke="'+ink+'" stroke-width="4"/>'
+    +'<path d="M'+(320-signW/2+8)+' 96h'+(signW-16)+'M'+(320-signW/2+8)+' 114h'+(signW-16)+'" stroke="#6f4525" stroke-width="3" stroke-linecap="round"/>'
+    +'<text x="320" y="113" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="#fff6e5">'+name+'</text></g>';
+  /* lampu hias dekorasi */
+  if(S.decor.lampuHias){
+    var cols=["#ffd166","#ff8fab","#2ec4b6","#4ea8de","#f2703f"];
+    s+='<path d="M'+(wallX-10)+' 146 Q320 186 '+(640-wallX+10)+' 146" fill="none" stroke="'+ink+'" stroke-width="2.5"/>';
+    for(var li=0;li<13;li++){var lx=wallX+6+li*((wallW-12)/12),ly=152+Math.sin(li/12*Math.PI)*22;
+      s+='<circle cx="'+lx+'" cy="'+ly+'" r="6" fill="'+cols[li%5]+'" stroke="'+ink+'" stroke-width="2"/>';}
+  }
+  /* poster */
+  if(S.decor.poster){
+    s+='<g transform="rotate(-4 '+(wallX+42)+' 196)"><rect x="'+(wallX+18)+'" y="168" width="48" height="58" rx="4" fill="#fff6e5" stroke="'+ink+'" stroke-width="3"/>'
+      +'<path d="M'+(wallX+30)+' 196h24v3c0 8-5 12-12 12s-12-4-12-12z" fill="#f2703f" stroke="'+ink+'" stroke-width="2.4"/>'
+      +'<path d="M'+(wallX+26)+' 180h32" stroke="#ef476f" stroke-width="5" stroke-linecap="round"/></g>';
+  }
+  /* etalase */
+  if((up.etalase||0)>0){
+    var ex=640-wallX-96;
+    s+='<g><rect x="'+ex+'" y="176" width="78" height="58" rx="6" fill="#dff3ff" stroke="'+ink+'" stroke-width="3.5" opacity=".92"/>'
+      +'<path d="M'+ex+' 205h78" stroke="'+ink+'" stroke-width="3"/>'
+      +'<circle cx="'+(ex+18)+'" cy="194" r="9" fill="#e8a013" stroke="'+ink+'" stroke-width="2.4"/><circle cx="'+(ex+40)+'" cy="194" r="9" fill="#f2b64f" stroke="'+ink+'" stroke-width="2.4"/><circle cx="'+(ex+60)+'" cy="194" r="9" fill="#d98e1e" stroke="'+ink+'" stroke-width="2.4"/>'
+      +'<rect x="'+(ex+12)+'" y="214" width="16" height="14" rx="3" fill="#7bc950" stroke="'+ink+'" stroke-width="2.4"/><rect x="'+(ex+42)+'" y="214" width="16" height="14" rx="3" fill="#ff8fab" stroke="'+ink+'" stroke-width="2.4"/></g>';
+  }
+  /* TV bola */
+  if((up.tv||0)>0){
+    var tvx=wallX+16;
+    s+='<g><rect x="'+tvx+'" y="158" width="74" height="48" rx="7" fill="#2e7d4f" stroke="'+ink+'" stroke-width="3.5"/>'
+      +'<path d="M'+(tvx+37)+' 158v48M'+tvx+' 182h74" stroke="#fff6e5" stroke-width="2.4" opacity=".8"/><circle cx="'+(tvx+37)+'" cy="182" r="9" fill="none" stroke="#fff6e5" stroke-width="2.4"/>'
+      +'<circle cx="'+(tvx+52)+'" cy="174" r="5" fill="#fff" stroke="'+ink+'" stroke-width="2"/>'
+      +'<path d="M'+(tvx+30)+' 206l7 10 7-10" fill="none" stroke="'+ink+'" stroke-width="3"/></g>';
+  }
+  /* wifi */
+  if((up.wifi||0)>0){
+    s+='<g stroke="#2ec4b6" stroke-width="4" fill="none" stroke-linecap="round">'
+      +'<path d="M'+(640-wallX-58)+' 152a26 26 0 0 1 36 0"/><path d="M'+(640-wallX-50)+' 162a16 16 0 0 1 20 0"/></g>'
+      +'<circle cx="'+(640-wallX-40)+'" cy="170" r="4" fill="#2ec4b6"/>'
+      +'<text x="'+(640-wallX-40)+'" y="148" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#2ec4b6">WiFi</text>';
+  }
+  /* lampu terang */
+  if((up.lampu||0)>0){
+    s+='<circle cx="'+(wallX+8)+'" cy="150" r="26" fill="#ffd166" opacity=".35"/><circle cx="'+(640-wallX-8)+'" cy="150" r="26" fill="#ffd166" opacity=".35"/>'
+      +'<circle cx="'+(wallX+8)+'" cy="150" r="9" fill="#ffd166" stroke="'+ink+'" stroke-width="3"/><circle cx="'+(640-wallX-8)+'" cy="150" r="9" fill="#ffd166" stroke="'+ink+'" stroke-width="3"/>';
+  }
+  /* penjual di balik meja + karyawan */
+  s+='<g><circle cx="320" cy="196" r="21" fill="#f2c094" stroke="'+ink+'" stroke-width="3.5"/>'
+    +'<path d="M300 190a21 19 0 0 1 40 0l5 4h-50z" fill="#f2703f" stroke="'+ink+'" stroke-width="3"/>'
+    +'<circle cx="313" cy="198" r="2.8" fill="'+ink+'"/><circle cx="327" cy="198" r="2.8" fill="'+ink+'"/>'
+    +'<path d="M314 206c3 3 9 3 12 0" fill="none" stroke="'+ink+'" stroke-width="2.6" stroke-linecap="round"/>'
+    +'<circle cx="306" cy="204" r="3.4" fill="#ff8fab" opacity=".8"/><circle cx="334" cy="204" r="3.4" fill="#ff8fab" opacity=".8"/>'
+    +'<path d="M296 240c0-16 11-24 24-24s24 8 24 24z" fill="#2ec4b6" stroke="'+ink+'" stroke-width="3.5"/></g>';
+  var kary=up.karyawan||0;
+  for(var k=0;k<kary;k++){
+    var kx=320+(k%2===0?-64:64)*(Math.floor(k/2)+1)*0.9;
+    s+='<g><circle cx="'+kx+'" cy="204" r="16" fill="#ffd9b3" stroke="'+ink+'" stroke-width="3"/>'
+      +'<path d="M'+(kx-15)+' 198a16 14 0 0 1 30 0l4 3h-38z" fill="#ffd166" stroke="'+ink+'" stroke-width="2.6"/>'
+      +'<circle cx="'+(kx-5)+'" cy="206" r="2.2" fill="'+ink+'"/><circle cx="'+(kx+5)+'" cy="206" r="2.2" fill="'+ink+'"/>'
+      +'<path d="M'+(kx-4)+' 212c2 2.4 6 2.4 8 0" fill="none" stroke="'+ink+'" stroke-width="2.2" stroke-linecap="round"/>'
+      +'<path d="M'+(kx-18)+' 240c0-13 8-19 18-19s18 6 18 19z" fill="#ff8fab" stroke="'+ink+'" stroke-width="3"/></g>';
+  }
+  /* meja kasir */
+  s+='<rect x="'+(wallX+24)+'" y="232" width="'+(wallW-48)+'" height="18" rx="6" fill="#b5764a" stroke="'+ink+'" stroke-width="3.5"/>'
+    +'<path d="M'+(wallX+44)+' 250v14M'+(640-wallX-44)+' 250v14" stroke="'+ink+'" stroke-width="6" stroke-linecap="round"/>';
+  /* kompor + ketel */
+  if((up.kompor||0)>0){
+    s+='<g><rect x="'+(wallX+34)+'" y="212" width="34" height="20" rx="4" fill="#33333d" stroke="'+ink+'" stroke-width="3"/>'
+      +'<path d="M'+(wallX+40)+' 212c2-8 20-8 22 0z" fill="#4ea8de" stroke="'+ink+'" stroke-width="2.6"/>'
+      +'<path d="M'+(wallX+46)+' 200c0-4 5-4 5-8M'+(wallX+56)+' 200c0-4 5-4 5-8" fill="none" stroke="#fff6e5" stroke-width="2.6" stroke-linecap="round" opacity=".85"/></g>';
+  }
+  /* kipas */
+  if((up.kipas||0)>0){
+    var fx=640-wallX-40;
+    s+='<g><circle cx="'+fx+'" cy="196" r="17" fill="#dff3ff" stroke="'+ink+'" stroke-width="3"/>'
+      +'<path d="M'+fx+' 196c-2-9 3-13 7-11 3 3-2 9-7 11zM'+fx+' 196c9-1 13 4 10 8-3 3-9-2-10-8zM'+fx+' 196c-7 6-13 4-13-1 1-4 9-3 13 1z" fill="#4ea8de"/>'
+      +'<path d="M'+fx+' 213v20" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/></g>';
+  }
+  /* bangku depan */
+  var bangku=2+(up.bangku||0);
+  for(var b=0;b<bangku;b++){
+    var bx=110+b*((640-220)/Math.max(1,bangku-1||1)); if(bangku===1)bx=320;
+    s+='<g><rect x="'+(bx-34)+'" y="272" width="68" height="11" rx="5" fill="#8a5a33" stroke="'+ink+'" stroke-width="3"/>'
+      +'<path d="M'+(bx-24)+' 283v11M'+(bx+24)+' 283v11" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/></g>';
+  }
+  s+='</svg>';
+  return s;
+}
+
+/* ---------------- mesin game ---------------- */
+var G=null; /* state malam berjalan */
+var tickTimer=null, custSeq=0;
+function dayInfo(){
+  var hari=HARI[(S.night-1)%7];
+  var tgl=((S.night*3)%28)+1;
+  var note="",mult=1;
+  if(hari==="Sabtu"||hari==="Minggu"){note="Malam minggu — ramai!";mult=1.35}
+  if(tgl>=25){note="Tanggal tua — agak sepi";mult=0.75}
+  if(tgl<=3){note="Habis gajian — ramai!";mult=1.3}
+  return{hari:hari,tgl:tgl,note:note,mult:mult};
+}
+function startNight(){
+  var di=dayInfo();
+  var weather=Math.random()<0.28?"hujan":(Math.random()<0.3?"mendung":"cerah");
+  G={
+    t:0, /* menit game dari 18.00, total 480 */
+    customers:[],spawnIn:1.2,paused:false,over:false,
+    served:0,left:0,income:0,tips:0,expenses:0,
+    weather:weather,day:di,buffs:[],eventTimes:[],eventsDone:0,
+    nobar:false,premanPaid:false,ratingDelta:0,
+    mission:makeMission(),soldByCat:{},soldByMenu:{},empTimer:6
+  };
+  if(S.viral>0)G.buffs.push({cls:"good",txt:"🔥 Viral! Pelanggan melonjak ("+S.viral+" malam lagi)"});
+  if(S.sepi>0)G.buffs.push({cls:"bad",txt:"😔 Ulasan buruk beredar ("+S.sepi+" malam lagi)"});
+  if(weather==="hujan")G.buffs.push({cls:(S.upgrades.tenda||0)>0?"good":"warn",txt:(S.upgrades.tenda||0)>0?"🌧️ Hujan — yang berteduh makin ramai":"🌧️ Hujan deras — bangku luar bubar!"});
+  if(weather==="mendung")G.buffs.push({cls:"",txt:"☁️ Mendung syahdu"});
+  if(di.note)G.buffs.push({cls:di.mult>1?"good":"warn",txt:"📅 "+di.hari+", tgl "+di.tgl+" — "+di.note});
+  else G.buffs.push({cls:"",txt:"📅 "+di.hari+" malam, tgl "+di.tgl});
+  /* jadwal 1-2 kejadian */
+  var nEv=irnd(1,2);
+  for(var i=0;i<nEv;i++)G.eventTimes.push(irnd(70,400));
+  G.eventTimes.sort(function(a,b){return a-b});
+  /* utang lama: kadang dibayar dobel */
+  if(S.utangTotal>0&&Math.random()<0.55){
+    var bayar=S.utangTotal*2;S.money+=bayar;S.utangTotal=0;
+    setTimeout(function(){toast("📒 Utang lama dibayar DOBEL! +"+rp(bayar))},900);
+  }
+  showView("game");renderAll();
+  clearInterval(tickTimer);
+  tickTimer=setInterval(tick,250);
+  toast("🌙 "+S.name+" buka! Jam 18.00–02.00, semangat!");
+}
+function makeMission(){
+  var pool=[
+    {id:"serve",txt:"Layani {n} pelanggan malam ini",n:12+S.level*2,reward:30000+S.level*8000,get:function(){return G.served}},
+    {id:"tip",txt:"Kumpulkan tip {n}",n:15000+S.level*5000,reward:35000,money:true,get:function(){return G.tips}},
+    {id:"income",txt:"Pemasukan malam ini {n}",n:120000+S.level*40000,reward:50000,money:true,get:function(){return G.income}},
+    {id:"noleave",txt:"Jangan sampai ada pelanggan pergi",n:1,reward:60000,get:function(){return G.left===0&&G.served>=8?1:0}}
+  ];
+  var mie=MENU.filter(function(m){return m.cat==="mie"&&S.level>=m.level});
+  if(mie.length)pool.push({id:"mie",txt:"Jual {n} menu mie malam ini",n:5,reward:40000,get:function(){return G.soldByCat.mie||0}});
+  var m=pick(pool);m.claimed=false;return m;
+}
+function missionText(m){return m.txt.replace("{n}",m.money?rp(m.n):m.n)}
+function spawnRate(){
+  var base=7.5; /* detik per pelanggan dasar */
+  var mult=1;
+  mult*=0.75+S.rating*0.12;
+  mult*=G.day.mult;
+  if(S.viral>0)mult*=1.7;
+  if(S.sepi>0)mult*=0.55;
+  if(G.weather==="hujan")mult*=(S.upgrades.tenda||0)>0?1.35:0.6;
+  if(G.nobar)mult*=1.8;
+  if((S.upgrades.wifi||0)>0)mult*=1.12;
+  if(S.decor.lampuHias||S.decor.poster)mult*=1.08;
+  return base/mult;
+}
+function makeCustomer(force){
+  var isRegular=Math.random()<0.38;
+  var base,regularId=null;
+  if(force){base=force}
+  else if(isRegular){base=pick(REGULARS);regularId=base.id}
+  else base=pick(GENERIC);
+  var menuPool=unlockedMenu();
+  var item;
+  if(force&&force.fav&&S.level>=menuById(force.fav).level)item=menuById(force.fav);
+  else if(regularId&&base.fav&&S.level>=menuById(base.fav).level&&Math.random()<0.75)item=menuById(base.fav);
+  else item=pick(menuPool);
+  var qty=1;
+  if(base.type==="ibu"&&item.cat==="gorengan")qty=irnd(2,4);
+  else if(Math.random()<0.18)qty=2;
+  var patienceBase=S.santai?52:38;
+  var pat=patienceBase*(base.patience||1)*rnd(0.85,1.2);
+  pat*=1+(S.upgrades.meja||0)*0.15+(S.upgrades.kipas||0)*0.1;
+  var loyal=regularId?(S.loyalty[regularId]||0):0;
+  return{
+    uid:++custSeq,name:base.name,type:base.type,regularId:regularId,
+    item:item,qty:qty,patience:pat,maxPatience:pat,
+    tipMult:(base.tip||1)*(1+loyal*0.12),loyal:loyal,
+    special:!!(force&&force.special),line:base.line||"",
+    seed:irnd(0,99),leaving:false
+  };
+}
+function addCustomer(force){
+  if(G.customers.filter(function(c){return !c.leaving}).length>=seats())return false;
+  G.customers.push(makeCustomer(force));renderCustomers();return true;
+}
+function serveCustomer(uid,byEmployee){
+  var c=null;for(var i=0;i<G.customers.length;i++)if(G.customers[i].uid===uid)c=G.customers[i];
+  if(!c||c.leaving)return false;
+  var need=c.qty;
+  if((S.stock[c.item.cat]||0)<need){
+    if(!byEmployee)toast("📦 Stok "+CATS[c.item.cat]+" habis! Beli stok dulu ya.");
+    return false;
+  }
+  S.stock[c.item.cat]-=need;
+  var frac=c.patience/c.maxPatience;
+  var price=Math.round(c.item.price*c.qty*priceMult()*(G.nobar?1.25:1)/500)*500;
+  var tip=frac>0.45?Math.round(price*rnd(0.1,0.3)*c.tipMult*(1+(S.upgrades.kompor||0)*0.2)/500)*500:0;
+  S.money+=price+tip;G.income+=price;G.tips+=tip;G.served++;
+  G.soldByCat[c.item.cat]=(G.soldByCat[c.item.cat]||0)+c.qty;
+  G.soldByMenu[c.item.id]=(G.soldByMenu[c.item.id]||0)+c.qty;
+  S.totalServed++;S.totalEarned+=price+tip;
+  gainXP(4+c.item.level);
+  if(c.regularId){S.loyalty[c.regularId]=(S.loyalty[c.regularId]||0)+1;
+    if(S.loyalty[c.regularId]===5)toast("❤️ "+c.name+" jadi pelanggan setia! Tipnya makin besar.");}
+  if(frac>0.6)G.ratingDelta+=0.03; else if(frac<0.2)G.ratingDelta-=0.01;
+  c.leaving=true;c.served=true;
+  renderCustomers();
+  floatText(uid,"+"+rp(price+tip)+(tip>0?" (tip "+rp(tip)+")":""));
+  if(c.special)vloggerServed(c,true);
+  setTimeout(function(){removeCustomer(uid)},750);
+  renderHUD();renderMenuStrip();save();
+  checkMission();
+  return true;
+}
+function customerLeaves(c){
+  c.leaving=true;G.left++;G.ratingDelta-=0.07;
+  if(c.special)vloggerServed(c,false);
+  renderCustomers();
+  setTimeout(function(){removeCustomer(c.uid)},650);
+}
+function removeCustomer(uid){
+  G.customers=G.customers.filter(function(c){return c.uid!==uid});
+  renderCustomers();
+}
+function gainXP(n){
+  S.xp+=n;
+  while(S.xp>=xpNeed()&&S.level<12){
+    S.xp-=xpNeed();S.level++;
+    var newMenu=MENU.filter(function(m){return m.level===S.level});
+    toast("🎉 Naik Level "+S.level+"!"+(newMenu.length?" Menu baru: "+newMenu.map(function(m){return m.name}).join(", ")+(newMenu[0].secret?" (resep rahasia!)":""):""));
+    renderScene();renderMenuStrip();
+  }
+}
+function checkMission(){
+  var m=G.mission;
+  if(m&&!m.claimed&&m.get()>=m.n){
+    m.claimed=true;S.money+=m.reward;
+    toast("🎯 Misi selesai! +"+rp(m.reward));renderHUD();save();
+  }
+}
+function tick(){
+  if(!G||G.paused||G.over)return;
+  var dtReal=0.25;
+  var nightSeconds=S.santai?300:170;
+  var dtGame=480/nightSeconds*dtReal; /* menit game */
+  G.t+=dtGame;
+  /* jam */
+  renderClock();
+  /* spawn */
+  G.spawnIn-=dtReal;
+  if(G.spawnIn<=0){
+    addCustomer();
+    G.spawnIn=spawnRate()*rnd(0.55,1.45);
+    /* mahasiswa wifi bawa teman */
+    if((S.upgrades.wifi||0)>0&&Math.random()<0.16)addCustomer(pick(REGULARS.filter(function(r){return r.id==="mhs"})));
+  }
+  /* kesabaran */
+  var changed=false;
+  G.customers.slice().forEach(function(c){
+    if(c.leaving)return;
+    c.patience-=dtReal;changed=true;
+    if(c.patience<=0)customerLeaves(c);
+  });
+  if(changed)renderPatience();
+  /* karyawan otomatis */
+  var kary=S.upgrades.karyawan||0;
+  if(kary>0){
+    G.empTimer-=dtReal;
+    if(G.empTimer<=0){
+      G.empTimer=Math.max(3.2,8-kary*1.6);
+      var waiting=G.customers.filter(function(c){return !c.leaving&&(S.stock[c.item.cat]||0)>=c.qty})
+        .sort(function(a,b){return a.patience-b.patience});
+      if(waiting.length)serveCustomer(waiting[0].uid,true);
+    }
+  }
+  /* kejadian */
+  if(G.eventTimes.length&&G.t>=G.eventTimes[0]){
+    G.eventTimes.shift();fireEvent();
+  }
+  if(G.t>=480)endNight();
+}
+function endNight(){
+  G.over=true;clearInterval(tickTimer);
+  /* gaji karyawan */
+  var gaji=(S.upgrades.karyawan||0)*25000;
+  if(gaji>0){S.money-=gaji;G.expenses+=gaji}
+  /* rating malam ini */
+  var lampBonus=(S.upgrades.lampu||0)*0.02;
+  S.rating=clamp(S.rating+G.ratingDelta+lampBonus,1,5);
+  if(S.viral>0)S.viral--;
+  if(S.sepi>0)S.sepi--;
+  if(G.income>S.bestNight)S.bestNight=G.income;
+  /* tantangan mingguan */
+  var week=Math.floor((S.night-1)/7);
+  if(S.weekly.week!==week)S.weekly={week:week,served:0,claimed:false};
+  S.weekly.served+=G.served;
+  var weeklyDone=false;
+  if(!S.weekly.claimed&&S.weekly.served>=90){S.weekly.claimed=true;S.money+=250000;weeklyDone=true}
+  var report={night:S.night,income:G.income,tips:G.tips,served:G.served,left:G.left,
+    expenses:G.expenses,rating:S.rating,mission:G.mission,weeklyDone:weeklyDone,gaji:gaji};
+  S.night++;save();
+  showReport(report);
+}
+</script>
+<script>
+/* ---------------- kejadian lucu ---------------- */
+function fireEvent(){
+  if(!G||G.over)return;
+  G.eventsDone++;
+  var pool=["preman","utang","satpol","vlogger","nobar","hujan","ojol_ramai","kucing"];
+  if(G.nobar)pool=pool.filter(function(x){return x!=="nobar"});
+  if(G.weather!=="hujan")pool=pool.filter(function(x){return x!=="hujan"});
+  var ev=pick(pool);
+  if(ev==="vlogger"){
+    var ok=addCustomer({name:"Kak Vlogger",type:"vlogger",special:true,patience:1.15,tip:2.2,fav:unlockedMenu()[unlockedMenu().length-1].id,line:"Halo guys, kita review warkop ini!"});
+    if(ok){toast("📸 Food vlogger datang! Layani cepat biar viral!");return}
+    ev="ojol_ramai";
+  }
+  if(ev==="nobar"){
+    G.nobar=true;
+    G.buffs.push({cls:"good",txt:"⚽ NOBAR BOLA! Ramai & harga naik 25%"});
+    renderBuffs();renderScene();
+    toast("⚽ Nobar bola dimulai! Warkop penuh!");
+    for(var i=0;i<3;i++)addCustomer();
+    return;
+  }
+  if(ev==="ojol_ramai"){
+    toast("🛵 Rombongan ojol mampir istirahat!");
+    addCustomer(pick(REGULARS.filter(function(r){return r.id==="ojol"})));
+    addCustomer({name:"Bang Ojol",type:"ojol",patience:.7,tip:1.6});
+    addCustomer({name:"Mbak Ojol",type:"ojol",patience:.8,tip:1.5});
+    return;
+  }
+  if(ev==="kucing"){
+    openEvent({
+      art:catSVG(),title:"Kucing Oren Mampir 🐱",
+      text:"Kucing oren langganan duduk manis di bangku, menatap etalase gorengan dengan mata memelas.",
+      choices:[
+        {label:"Kasih gorengan",small:"Stok gorengan -2, pelanggan senang, rating naik",fn:function(){
+          S.stock.gorengan=Math.max(0,(S.stock.gorengan||0)-2);G.ratingDelta+=0.08;
+          toast("🐱 Kucing kenyang, pelanggan ikut senang! Rating naik.");}},
+        {label:"Elus saja, hemat stok",small:"Tidak ada biaya, kucing tetap nongkrong",fn:function(){
+          G.ratingDelta+=0.02;toast("🐱 Kucing tidur di bangku. Gemas!");}}
+      ]});
+    return;
+  }
+  if(ev==="preman"){
+    var minta=30000+S.level*10000;
+    openEvent({
+      art:'<div style="width:130px;height:160px;margin:0 auto">'+chibi("preman",7)+'</div>',
+      title:"Preman Minta Uang Keamanan 😎",
+      text:"Bang Jago datang dengan kacamata hitam. \"Bos, uang keamanan bulan ini ya, biar warkop aman sentosa.\" Dia minta "+rp(minta)+".",
+      choices:[
+        {label:"Kasih "+rp(minta),small:"Aman, pelanggan tetap ramai malam ini",fn:function(){
+          if(S.money<minta){toast("💸 Uang tidak cukup! Bang Jago pergi sambil ngomel.");G.ratingDelta-=0.05;return}
+          S.money-=minta;G.expenses+=minta;G.premanPaid=true;G.ratingDelta+=0.03;
+          toast("😎 Bang Jago senang, warkop aman. Malah ikut jaga parkir!");renderHUD();}},
+        {label:"Tolak dengan sopan",small:"Hemat, tapi pelanggan agak takut — malam ini lebih sepi",fn:function(){
+          G.buffs.push({cls:"bad",txt:"😬 Preman ditolak — pelanggan agak takut"});
+          S.sepi=Math.max(S.sepi,1);renderBuffs();
+          toast("😬 Bang Jago pergi. Beberapa pelanggan ikut pulang.");}}
+      ]});
+    return;
+  }
+  if(ev==="utang"){
+    var total=irnd(3,6)*5000;
+    openEvent({
+      art:'<div style="width:130px;height:160px;margin:0 auto">'+chibi("nongkrong",4)+'</div>',
+      title:"Pelanggan Ngutang 📒",
+      text:"Mas Bro nyengir: \"Bos, catat dulu di buku utang ya, dompet ketinggalan.\" Total utangnya "+rp(total)+".",
+      choices:[
+        {label:"Catat di buku utang",small:"Besok-besok bisa dibayar dobel… atau hilang",fn:function(){
+          S.utangTotal+=total;toast("📒 Tercatat di buku utang: "+rp(total)+". Semoga dibayar!");}},
+        {label:"Minta bayar sekarang",small:"Dapat uangnya, tapi dia agak malu",fn:function(){
+          S.money+=total;G.income+=total;G.ratingDelta-=0.02;renderHUD();
+          toast("💰 Dia bayar pakai QRIS. Aman!");}}
+      ]});
+    return;
+  }
+  if(ev==="satpol"){
+    var biaya=25000;
+    openEvent({
+      art:'<div style="width:130px;height:160px;margin:0 auto">'+chibi("satpol",2)+'</div>',
+      title:"Satpol PP Lewat 🚓",
+      text:"Petugas Satpol PP berhenti di depan warkop. Bangku agak makan trotoar nih. Rapikan sekarang?",
+      choices:[
+        {label:"Rapikan warung ("+rp(biaya)+")",small:"Bayar tukang bantu beres-beres, lanjut jualan tenang",fn:function(){
+          S.money-=biaya;G.expenses+=biaya;G.ratingDelta+=0.02;renderHUD();
+          toast("🧹 Warung rapi, petugas senyum dan lanjut patroli.");}},
+        {label:"Biarin saja",small:"Risiko: disuruh tutup sebentar, kehilangan pelanggan",fn:function(){
+          if(Math.random()<0.55){
+            var pergi=G.customers.filter(function(c){return !c.leaving});
+            pergi.slice(0,2).forEach(function(c){customerLeaves(c)});
+            toast("🚓 Disuruh beres-beres! Sebagian pelanggan bubar.");
+          }else toast("🍀 Petugas cuma lewat. Aman malam ini!");}}
+      ]});
+    return;
+  }
+  if(ev==="hujan"){
+    if((S.upgrades.tenda||0)>0){
+      toast("🌧️ Hujan deras! Yang berteduh pesan kopi. Ramai!");
+      addCustomer();addCustomer();
+    }else{
+      openEvent({
+        art:rainSVG(),title:"Hujan Deras! 🌧️",
+        text:"Hujan turun deras. Bangku luar basah kuyup karena belum ada tenda. Pelanggan mulai gelisah.",
+        choices:[
+          {label:"Sewa terpal dadakan ("+rp(20000)+")",small:"Pelanggan tetap kering dan betah",fn:function(){
+            S.money-=20000;G.expenses+=20000;renderHUD();
+            toast("⛺ Terpal terpasang! Pelanggan aman, kopi lanjut.");}},
+          {label:"Pasrah saja",small:"Sebagian pelanggan pulang kehujanan",fn:function(){
+            var pergi=G.customers.filter(function(c){return !c.leaving});
+            if(pergi.length)customerLeaves(pergi[0]);
+            toast("🌧️ Yah, ada yang pulang. Upgrade tenda yuk!");}}
+        ]});
+    }
+    return;
+  }
+}
+function vloggerServed(c,ok){
+  if(ok){
+    S.viral=Math.max(S.viral,2);G.ratingDelta+=0.15;
+    G.buffs.push({cls:"good",txt:"🔥 VIRAL! Konten vlogger meledak"});
+    renderBuffs();
+    toast("📸 VIRAL! Warkopmu masuk FYP! Pelanggan melonjak 2 malam.");
+  }else{
+    S.sepi=Math.max(S.sepi,1);G.ratingDelta-=0.12;
+    toast("😢 Vlogger pergi kecewa… ulasan buruk beredar.");
+  }
+  save();
+}
+function catSVG(){
+  var ink="#3a2417";
+  return '<svg viewBox="0 0 160 160" aria-hidden="true">'
+  +'<ellipse cx="80" cy="112" rx="46" ry="34" fill="#f59e42" stroke="'+ink+'" stroke-width="4"/>'
+  +'<circle cx="80" cy="66" r="34" fill="#f59e42" stroke="'+ink+'" stroke-width="4"/>'
+  +'<path d="M54 46l-6-20 20 10M106 46l6-20-20 10" fill="#f59e42" stroke="'+ink+'" stroke-width="4" stroke-linejoin="round"/>'
+  +'<path d="M56 42l-3-11 11 6M104 42l3-11-11 6" fill="#ff8fab"/>'
+  +'<path d="M64 40v10M80 36v10M96 40v10" stroke="#d97c26" stroke-width="5" stroke-linecap="round"/>'
+  +'<circle cx="67" cy="66" r="4.5" fill="'+ink+'"/><circle cx="93" cy="66" r="4.5" fill="'+ink+'"/>'
+  +'<circle cx="68.5" cy="64.5" r="1.6" fill="#fff"/><circle cx="94.5" cy="64.5" r="1.6" fill="#fff"/>'
+  +'<path d="M76 76h8l-4 5z" fill="#ef476f"/><path d="M80 81c0 4-6 5-9 2M80 81c0 4 6 5 9 2" fill="none" stroke="'+ink+'" stroke-width="2.6" stroke-linecap="round"/>'
+  +'<path d="M40 72H22M42 80l-16 5M120 72h18M118 80l16 5" stroke="'+ink+'" stroke-width="2.6" stroke-linecap="round"/>'
+  +'<circle cx="56" cy="76" r="5" fill="#ff8fab" opacity=".8"/><circle cx="104" cy="76" r="5" fill="#ff8fab" opacity=".8"/>'
+  +'<path d="M122 122c16 2 24-8 22-22" fill="none" stroke="#f59e42" stroke-width="11" stroke-linecap="round"/>'
+  +'<ellipse cx="62" cy="140" rx="12" ry="7" fill="#f59e42" stroke="'+ink+'" stroke-width="3.4"/><ellipse cx="98" cy="140" rx="12" ry="7" fill="#f59e42" stroke="'+ink+'" stroke-width="3.4"/></svg>';
+}
+function rainSVG(){
+  return '<svg viewBox="0 0 160 160" aria-hidden="true">'
+  +'<ellipse cx="80" cy="56" rx="52" ry="30" fill="#8fa3c8" stroke="#3a2417" stroke-width="4"/>'
+  +'<ellipse cx="52" cy="66" rx="34" ry="22" fill="#a8badd"/><ellipse cx="110" cy="66" rx="34" ry="22" fill="#a8badd"/>'
+  +'<circle cx="66" cy="56" r="4" fill="#3a2417"/><circle cx="94" cy="56" r="4" fill="#3a2417"/>'
+  +'<path d="M72 68c4 4 12 4 16 0" fill="none" stroke="#3a2417" stroke-width="3.4" stroke-linecap="round"/>'
+  +'<g stroke="#4ea8de" stroke-width="5" stroke-linecap="round"><path d="M46 96l-6 16M80 100l-6 16M114 96l-6 16M62 122l-6 16M98 122l-6 16"/></g></svg>';
+}
+
+/* ---------------- render ---------------- */
+function showView(name){
+  ["portal","setup","game"].forEach(function(v){$("view-"+v).classList.toggle("on",v===name)});
+  window.scrollTo(0,0);
+}
+function starsHTML(r){
+  var full=Math.round(r),out="";
+  for(var i=1;i<=5;i++)out+=i<=full?"★":"☆";
+  return out;
+}
+function renderPortal(){
+  var has=S.started;
+  $("portal-money").style.display=has?"":"none";
+  $("portal-level").style.display=has?"":"none";
+  $("btn-daily").style.display=has?"":"none";
+  if(has){
+    $("portal-money").innerHTML="Uang <b>"+rp(S.money)+"</b>";
+    $("portal-level").innerHTML="Level <b>"+S.level+"</b> · Malam ke-"+S.night;
+    $("portal-stars").textContent=starsHTML(S.rating)+" "+S.rating.toFixed(1).replace(".",",");
+    $("portal-warkop-desc").textContent="Warkop \""+S.name+"\" — level "+S.level+", "+S.totalServed+" pelanggan dilayani. Lanjut jualan malam ini?";
+    $("btn-play").textContent="▶ Lanjut Main";
+    $("btn-daily").textContent=dailyAvailable()?"🎁 Klaim Hadiah Harian!":"🎁 Hadiah Harian";
+  }
+  $("google-label").textContent=S.google?"Sudah masuk dengan Google ✓":"Masuk dengan Google";
+}
+function renderScene(){$("scene-box").innerHTML=sceneSVG()}
+function renderBuffs(){
+  $("buff-row").innerHTML=(G?G.buffs:[]).map(function(b){
+    return '<span class="buff '+b.cls+'">'+esc(b.txt)+'</span>'}).join("");
+}
+function renderClock(){
+  if(!G)return;
+  var mins=18*60+G.t;var h=Math.floor(mins/60)%24,m=Math.floor(mins%60);
+  $("hud-clock").textContent="🕐 "+(h<10?"0":"")+h+"."+(m<10?"0":"")+m;
+}
+function renderHUD(){
+  renderClock();
+  $("hud-night").textContent="Malam ke-"+S.night;
+  $("hud-money").textContent=rp(S.money);
+  $("hud-rating").textContent="⭐ "+S.rating.toFixed(1).replace(".",",");
+  $("hud-level").textContent="Level "+S.level;
+  $("btn-santai").classList.toggle("off",!S.santai);
+  $("btn-music").classList.toggle("off",!S.musik);
+}
+function renderMenuStrip(){
+  $("menu-strip").innerHTML=MENU.map(function(m){
+    var locked=S.level<m.level;
+    var stok=S.stock[m.cat]||0;
+    return '<span class="menu-item'+(locked?" locked":"")+'">'+menuIcon(m,26)
+      +'<span>'+esc(m.name)+(m.secret&&!locked?" 🤫":"")+'<br><small>'
+      +(locked?"🔒 Level "+m.level:rp(m.price)+' · stok <span class="stok'+(stok<=3?" low":"")+'">'+stok+"</span>")
+      +"</small></span></span>";
+  }).join("");
+}
+function custCard(c){
+  var frac=clamp(c.patience/c.maxPatience,0,1);
+  var angry=frac<0.32;
+  var price=Math.round(c.item.price*c.qty*priceMult()*(G&&G.nobar?1.25:1)/500)*500;
+  var hearts=c.regularId?("❤️".repeat(Math.min(5,Math.floor((S.loyalty[c.regularId]||0)/3)))):"";
+  return '<div class="clay cust'+(angry&&!c.served?" angry":"")+((c.leaving&&!c.served)?" leaving":"")+(c.special?" special":"")+'" data-uid="'+c.uid+'">'
+    +'<div class="bubble"><div style="display:flex;justify-content:center">'+menuIcon(c.item,34)+'</div>'
+    +'<div class="order-name">'+esc(c.item.name)+(c.qty>1?" ×"+c.qty:"")+'</div>'
+    +'<div class="order-price">'+rp(price)+'</div>'
+    +'<div class="patience"><i style="width:'+(frac*100)+'%"></i></div></div>'
+    +'<div class="face">'+chibi(c.type,c.seed,c.leaving?"angry":(angry?"angry":(c.special?"love":"happy")))+'</div>'
+    +'<div class="cname">'+esc(c.name)+(c.special?" 📸":"")+'</div>'
+    +'<div class="hearts">'+hearts+'</div>'
+    +(c.served?'<div style="font-weight:900;color:#2e7d4f;min-height:46px;display:flex;align-items:center;justify-content:center">Makasih! ❤️</div>'
+      :c.leaving?'<div style="font-weight:900;color:#9d3b54;min-height:46px;display:flex;align-items:center;justify-content:center">Pergi kecewa…</div>'
+      :'<button class="btn orange serve-btn" type="button" data-serve="'+c.uid+'">Layani ☕</button>')
+    +'</div>';
+}
+function renderCustomers(){
+  var row=$("cust-row");if(!row||!G)return;
+  if(!G.customers.length){
+    row.innerHTML='<div class="empty-seats">Bangku masih kosong…<br>pelanggan sebentar lagi datang ☕</div>';return;
+  }
+  row.innerHTML=G.customers.map(custCard).join("");
+  row.querySelectorAll("[data-serve]").forEach(function(b){
+    b.addEventListener("click",function(){serveCustomer(+b.getAttribute("data-serve"),false)});
+  });
+}
+function renderPatience(){
+  if(!G)return;
+  var needRerender=false;
+  G.customers.forEach(function(c){
+    var el=document.querySelector('.cust[data-uid="'+c.uid+'"]');
+    if(!el){needRerender=true;return}
+    var frac=clamp(c.patience/c.maxPatience,0,1);
+    var bar=el.querySelector(".patience i");
+    if(bar)bar.style.width=(frac*100)+"%";
+    var angry=frac<0.32&&!c.leaving;
+    if(angry!==el.classList.contains("angry"))needRerender=true;
+  });
+  if(needRerender)renderCustomers();
+}
+function floatText(uid,txt){
+  var el=document.querySelector('.cust[data-uid="'+uid+'"]');
+  if(!el)return;
+  var f=document.createElement("div");f.className="float-txt";f.textContent=txt;
+  el.appendChild(f);setTimeout(function(){f.remove()},1150);
+}
+function renderAll(){renderScene();renderBuffs();renderHUD();renderMenuStrip();renderCustomers()}
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast");t.textContent=msg;t.classList.add("on");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on")},3400);
+}
+
+/* ---------------- sheet / modal ---------------- */
+var sheetOnClose=null;
+function openSheet(html,onClose){
+  $("sheet").innerHTML=html;$("overlay").classList.add("on");
+  sheetOnClose=onClose||null;
+  if(G)G.paused=true;
+}
+function closeSheet(){
+  $("overlay").classList.remove("on");
+  if(G&&!G.over)G.paused=false;
+  if(sheetOnClose){var f=sheetOnClose;sheetOnClose=null;f()}
+}
+function sheetHead(title,sub){
+  return '<button class="icon-btn close-x" type="button" id="sheet-close" aria-label="Tutup">✕</button>'
+    +'<h2>'+title+'</h2>'+(sub?'<p class="sub">'+sub+'</p>':"");
+}
+function bindClose(){var b=$("sheet-close");if(b)b.addEventListener("click",closeSheet)}
+function openEvent(ev){
+  openSheet('<div class="event-art">'+ev.art+'</div><h2>'+ev.title+'</h2><p class="sub">'+ev.text+'</p>'
+    +'<div class="choice-col">'+ev.choices.map(function(c,i){
+      return '<button class="btn '+(i===0?"orange":"cream")+'" type="button" data-choice="'+i+'"><span>'+c.label+'<small>'+c.small+'</small></span></button>'}).join("")
+    +'</div>');
+  $("sheet").querySelectorAll("[data-choice]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var c=ev.choices[+b.getAttribute("data-choice")];
+      closeSheet();c.fn();renderHUD();renderMenuStrip();save();
+    });
+  });
+}
+</script>
+<script>
+/* ---------------- panel: upgrade & influencer ---------------- */
+function openShop(){
+  var items=UPGRADES.map(function(u){
+    var lv=S.upgrades[u.id]||0,maxed=lv>=u.max,cost=upgCost(u);
+    var pips="●".repeat(lv)+"○".repeat(u.max-lv);
+    return '<div class="shop-item"><div class="ic">'+u.icon+'</div><div class="info"><b>'+u.name+'</b>'
+      +'<span>'+u.desc+'</span><span class="pips">'+pips+'</span></div>'
+      +(maxed?'<button class="btn cream buy" type="button" disabled>MAX</button>'
+        :'<button class="btn orange buy" type="button" data-upg="'+u.id+'" '+(S.money<cost?"disabled":"")+'>'+rp(cost)+'</button>')
+      +'</div>';
+  }).join("");
+  var infCost=150000;
+  openSheet(sheetHead("🛠️ Upgrade Warkop","Uangmu: <b>"+rp(S.money)+"</b> · upgrade langsung terlihat di warkopmu!")
+    +'<div class="shop-list">'+items
+    +'<div class="shop-item" style="background:#ffe9f2"><div class="ic">📸</div><div class="info"><b>Undang Influencer</b>'
+    +'<span>Endorsement! Berpeluang viral 2 malam, tapi tidak selalu berhasil.</span></div>'
+    +'<button class="btn pink buy" type="button" id="btn-influencer" '+(S.money<infCost?"disabled":"")+'>'+rp(infCost)+'</button></div>'
+    +'</div>');
+  bindClose();
+  $("sheet").querySelectorAll("[data-upg]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var u=UPGRADES.filter(function(x){return x.id===b.getAttribute("data-upg")})[0];
+      var cost=upgCost(u);
+      if(S.money<cost)return;
+      S.money-=cost;S.upgrades[u.id]=(S.upgrades[u.id]||0)+1;
+      toast("🛠️ "+u.name+" level "+S.upgrades[u.id]+" terpasang!");
+      save();renderAll();openShop();
+    });
+  });
+  var inf=$("btn-influencer");
+  if(inf)inf.addEventListener("click",function(){
+    if(S.money<infCost)return;
+    S.money-=infCost;save();renderHUD();
+    closeSheet();
+    if(Math.random()<0.62){
+      S.viral=Math.max(S.viral,2);
+      if(G){G.buffs.push({cls:"good",txt:"🔥 VIRAL dari endorsement influencer!"});renderBuffs()}
+      toast("📸 Influencer posting! Warkopmu VIRAL 2 malam!");
+    }else{
+      toast("📸 Influencer datang… tapi postingannya sepi. Coba lagi nanti.");
+    }
+    save();
+  });
+}
+/* ---------------- panel: stok ---------------- */
+var STOCK_PACKS=[
+ {cat:"kopi",qty:20,price:30000},{cat:"mie",qty:15,price:45000},
+ {cat:"gorengan",qty:30,price:25000},{cat:"minuman",qty:20,price:28000},
+ {cat:"lauk",qty:15,price:40000}
+];
+function openStock(){
+  var priceNote=G&&G.day.tgl<=3?"Harga bahan naik karena habis gajian (+20%).":"Harga bahan normal malam ini.";
+  var mult=G&&G.day.tgl<=3?1.2:1;
+  var items=STOCK_PACKS.map(function(p,i){
+    var price=Math.round(p.price*mult/1000)*1000;
+    var sample=MENU.filter(function(m){return m.cat===p.cat})[0];
+    return '<div class="shop-item"><div class="ic">'+menuIcon(sample,38)+'</div><div class="info"><b>'+CATS[p.cat]+'</b>'
+      +'<span>Stok sekarang: <b>'+(S.stock[p.cat]||0)+'</b> · beli +'+p.qty+'</span></div>'
+      +'<button class="btn teal buy" type="button" data-stock="'+i+'" '+(S.money<price?"disabled":"")+'>'+rp(price)+'</button></div>';
+  }).join("");
+  openSheet(sheetHead("📦 Beli Stok Bahan","Uangmu: <b>"+rp(S.money)+"</b> · "+priceNote)
+    +'<div class="shop-list">'+items+'</div>'
+    +'<p class="sub" style="margin-top:12px">Stok habis = menu tidak bisa dilayani. Cek angka stok di bawah layar game ya!</p>');
+  bindClose();
+  $("sheet").querySelectorAll("[data-stock]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var p=STOCK_PACKS[+b.getAttribute("data-stock")];
+      var price=Math.round(p.price*mult/1000)*1000;
+      if(S.money<price)return;
+      S.money-=price;S.stock[p.cat]=(S.stock[p.cat]||0)+p.qty;
+      toast("📦 Stok "+CATS[p.cat]+" +"+p.qty);
+      save();renderHUD();renderMenuStrip();openStock();
+    });
+  });
+}
+/* ---------------- panel: misi & tantangan ---------------- */
+function openMissions(){
+  var m=G?G.mission:null;
+  var missionHTML=m?('<div class="mission-row"><div style="font-size:30px">🎯</div><div class="info"><b>Misi Malam Ini</b>'
+    +'<div style="font-weight:700;color:#7a5c44">'+missionText(m)+'</div>'
+    +'<div class="bar"><i style="width:'+clamp(m.get()/m.n*100,0,100)+'%"></i></div>'
+    +'<div style="font-weight:800;font-size:13px;margin-top:4px">'+(m.money?rp(Math.min(m.get(),m.n))+" / "+rp(m.n):Math.min(m.get(),m.n)+" / "+m.n)
+    +' · Hadiah '+rp(m.reward)+(m.claimed?" · ✅ Selesai":"")+'</div></div></div>')
+    :'<p class="sub">Mulai malam dulu untuk dapat misi.</p>';
+  var wk=S.weekly;
+  var weeklyHTML='<div class="mission-row"><div style="font-size:30px">🏆</div><div class="info"><b>Tantangan Mingguan</b>'
+    +'<div style="font-weight:700;color:#7a5c44">Layani 90 pelanggan dalam seminggu (7 malam)</div>'
+    +'<div class="bar"><i style="width:'+clamp(wk.served/90*100,0,100)+'%"></i></div>'
+    +'<div style="font-weight:800;font-size:13px;margin-top:4px">'+wk.served+' / 90 · Hadiah '+rp(250000)+(wk.claimed?" · ✅ Selesai":"")+'</div></div></div>';
+  var loyalHTML=REGULARS.map(function(r){
+    var n=S.loyalty[r.id]||0,hearts="❤️".repeat(Math.min(5,Math.floor(n/3)))+"🤍".repeat(5-Math.min(5,Math.floor(n/3)));
+    return '<div class="rank-row"><div style="width:44px;height:54px;flex:none">'+chibi(r.type,r.id.length*7)+'</div>'
+      +'<div class="who">'+r.name+'<small>"'+r.line+'" · dilayani '+n+'×</small></div><div>'+hearts+'</div></div>';
+  }).join("");
+  openSheet(sheetHead("🎯 Misi & Pelanggan Setia","Pelanggan tetap yang sering dilayani makin akrab dan tipnya makin besar!")
+    +missionHTML+weeklyHTML+'<h3 style="margin:16px 0 10px">Pelanggan Tetap</h3>'+loyalHTML);
+  bindClose();
+}
+/* ---------------- panel: dekorasi ---------------- */
+var TENDA_COLORS=["#f2703f","#2ec4b6","#ef476f","#4ea8de","#7bc950","#9b7ede","#ffd166"];
+function openDecor(){
+  var swatches=TENDA_COLORS.map(function(c){
+    return '<button class="swatch'+(S.decor.tenda===c?" on":"")+'" type="button" data-tenda="'+c+'" style="background:'+c+'" aria-label="Warna tenda '+c+'"></button>';
+  }).join("");
+  function decorItem(id,icon,name,desc,cost){
+    var owned=S.decor[id];
+    return '<div class="shop-item"><div class="ic">'+icon+'</div><div class="info"><b>'+name+'</b><span>'+desc+'</span></div>'
+      +(owned?'<button class="btn cream buy" type="button" disabled>Terpasang ✓</button>'
+        :'<button class="btn green buy" type="button" data-decor="'+id+'" data-cost="'+cost+'" '+(S.money<cost?"disabled":"")+'>'+rp(cost)+'</button>')
+      +'</div>';
+  }
+  openSheet(sheetHead("🎨 Dekorasi Warkop","Dekorasi bagus bikin rating naik dan harga jual bisa lebih mahal!")
+    +'<h3 style="text-align:center">Warna Tenda (gratis)</h3><div class="swatch-row">'+swatches+'</div>'
+    +'<div class="shop-list">'
+    +decorItem("lampuHias","🎏","Lampu Hias Warna-warni","Warkop makin Instagramable, harga +3%.",60000)
+    +decorItem("poster","🖼️","Poster Kopi Keren","Dinding makin hidup, harga +3%.",40000)
+    +'</div>'
+    +'<div class="shop-item" style="margin-top:10px"><div class="ic">✏️</div><div class="info"><b>Ganti Nama Warkop</b><span>Nama sekarang: '+esc(S.name)+'</span></div>'
+    +'<button class="btn cream buy" type="button" id="btn-rename">Ganti</button></div>');
+  bindClose();
+  $("sheet").querySelectorAll("[data-tenda]").forEach(function(b){
+    b.addEventListener("click",function(){S.decor.tenda=b.getAttribute("data-tenda");save();renderScene();openDecor()});
+  });
+  $("sheet").querySelectorAll("[data-decor]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var cost=+b.getAttribute("data-cost");
+      if(S.money<cost)return;
+      S.money-=cost;S.decor[b.getAttribute("data-decor")]=true;
+      toast("🎨 Dekorasi terpasang! Warkop makin cantik.");
+      save();renderAll();openDecor();
+    });
+  });
+  $("btn-rename").addEventListener("click",function(){
+    closeSheet();$("input-name").value=S.name;showView("setup");
+    $("btn-start-night").textContent="Simpan & Lanjut Main";
+  });
+}
+/* ---------------- panel: peringkat ---------------- */
+function openRank(){
+  var me={name:S.name||"Warkop Kamu",owner:"Kamu",score:S.totalEarned+S.level*150000+S.totalServed*4000,me:true,level:S.level};
+  var rows=NPC_WARKOP.map(function(n,i){
+    var seed=(i+3)*7919;
+    var score=((seed*37)%900+180)*1000+S.night*9000*(i%3+1);
+    return{name:n.name,owner:n.owner,score:score,level:2+(seed%7)};
+  });
+  rows.push(me);rows.sort(function(a,b){return b.score-a.score});
+  var medals=["🥇","🥈","🥉"];
+  var html=rows.map(function(r,i){
+    return '<div class="rank-row'+(r.me?" me":"")+'"><div class="pos">'+(medals[i]||(i+1))+'</div>'
+      +'<div class="who">'+esc(r.name)+(r.me?" (kamu!)":"")+'<small>'+esc(r.owner)+' · Level '+r.level+'</small></div>'
+      +'<div>'+rp(r.score)+'</div></div>';
+  }).join("");
+  openSheet(sheetHead("🏆 Peringkat Warkop","Warkop paling laris di kampung minggu ini. Naikkan level & pemasukanmu!")
+    +html
+    +'<button class="btn pink" type="button" id="btn-share-rank" style="width:100%;margin-top:8px">Bagikan Warkopku</button>');
+  bindClose();
+  $("btn-share-rank").addEventListener("click",shareGame);
+}
+/* ---------------- hadiah login harian ---------------- */
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function dailyAvailable(){return S.daily.last!==todayStr()}
+function openDaily(){
+  var avail=dailyAvailable();
+  var streak=S.daily.streak;
+  var nextIdx=avail?streak%7:-1;
+  var cells=DAILY_REWARDS.map(function(amt,i){
+    var cls="daily-cell";
+    if(i===nextIdx)cls+=" today";
+    else if(!avail&&i===(streak-1)%7&&streak>0)cls+=" done";
+    else if(avail&&i<streak%7)cls+=" done";
+    return '<div class="'+cls+'">Hari '+(i+1)+'<span class="amt">'+rp(amt).replace("Rp","")+'</span></div>';
+  }).join("");
+  openSheet(sheetHead("🎁 Hadiah Login Harian","Buka game tiap hari, hadiahnya makin besar sampai hari ke-7!")
+    +'<div class="daily-grid">'+cells+'</div>'
+    +(avail?'<button class="btn orange big" type="button" id="btn-claim-daily" style="width:100%">Klaim '+rp(DAILY_REWARDS[nextIdx])+'</button>'
+      :'<p class="sub">Sudah diklaim hari ini. Balik lagi besok ya!</p><button class="btn cream" type="button" id="btn-daily-ok" style="width:100%">Siap!</button>'));
+  bindClose();
+  var claim=$("btn-claim-daily");
+  if(claim)claim.addEventListener("click",function(){
+    var amt=DAILY_REWARDS[S.daily.streak%7];
+    S.money+=amt;S.daily.streak++;S.daily.last=todayStr();save();
+    closeSheet();renderPortal();renderHUD();
+    toast("🎁 Hadiah harian +"+rp(amt)+"! Streak "+S.daily.streak+" hari.");
+  });
+  var ok=$("btn-daily-ok");if(ok)ok.addEventListener("click",closeSheet);
+}
+/* ---------------- laporan akhir malam ---------------- */
+function showReport(r){
+  var bintang=starsHTML(r.rating);
+  openSheet(
+    '<div style="text-align:center;font-size:52px">🌙</div>'
+    +'<h2>Laporan Malam ke-'+r.night+'</h2>'
+    +'<p class="sub">'+esc(S.name)+' tutup jam 02.00. Rating warkopmu sekarang<br><span style="font-size:24px;color:#e8a013">'+bintang+'</span> <b>'+r.rating.toFixed(1).replace(".",",")+'</b></p>'
+    +'<div class="report-grid">'
+    +'<div class="report-cell"><div class="num" style="color:#2e7d4f">'+rp(r.income+r.tips)+'</div><div class="lbl">Total Pemasukan</div></div>'
+    +'<div class="report-cell"><div class="num">'+rp(r.tips)+'</div><div class="lbl">Tip Pelanggan</div></div>'
+    +'<div class="report-cell"><div class="num">'+r.served+' orang</div><div class="lbl">Pelanggan Dilayani</div></div>'
+    +'<div class="report-cell"><div class="num" style="color:#9d3b54">'+r.left+' orang</div><div class="lbl">Pergi Kecewa</div></div>'
+    +(r.expenses>0?'<div class="report-cell"><div class="num" style="color:#9d3b54">-'+rp(r.expenses)+'</div><div class="lbl">Pengeluaran'+(r.gaji>0?" (termasuk gaji)":"")+'</div></div>':"")
+    +'<div class="report-cell"><div class="num">'+rp(S.money)+'</div><div class="lbl">Uang Sekarang</div></div>'
+    +'</div>'
+    +(r.mission&&r.mission.claimed?'<p class="sub">🎯 Misi malam ini selesai! Hadiah '+rp(r.mission.reward)+' sudah masuk.</p>':"")
+    +(r.weeklyDone?'<p class="sub">🏆 Tantangan mingguan selesai! Bonus '+rp(250000)+' masuk!</p>':"")
+    /* SLOT IKLAN 2: satu slot di laporan akhir malam. Ganti isi div ini dengan kode AdSense. */
+    +'<div class="ad-slot" id="ad-report" style="margin:6px auto 16px">Ruang iklan — di laporan akhir malam</div>'
+    +'<button class="btn orange big" type="button" id="btn-next-night" style="width:100%">▶ Buka Malam ke-'+S.night+'</button>'
+    +'<button class="btn cream" type="button" id="btn-report-home" style="width:100%;margin-top:10px">Istirahat Dulu (ke Portal)</button>'
+    +'<button class="btn pink" type="button" id="btn-report-share" style="width:100%;margin-top:10px">Bagikan Pencapaian</button>'
+  );
+  $("btn-next-night").addEventListener("click",function(){closeSheet();startNight()});
+  $("btn-report-home").addEventListener("click",function(){closeSheet();G=null;renderPortal();showView("portal")});
+  $("btn-report-share").addEventListener("click",shareGame);
+}
+/* ---------------- cara main ---------------- */
+function openHow(){
+  openSheet(sheetHead("☕ Cara Main Game Warkop","")
+    +'<div style="font-weight:700;line-height:1.65;color:#5b4230">'
+    +'<p>🌙 <b>Satu sesi = satu malam</b>, jam 18.00–02.00. Pelanggan datang dengan pesanan dan bar kesabaran.</p>'
+    +'<p>☕ Ketuk <b>Layani</b> sebelum kesabaran habis. Layani cepat dapat <b>tip</b> dan rating bintang naik. Rating tinggi = makin ramai dan berani bayar mahal.</p>'
+    +'<p>📦 Jaga <b>stok bahan</b> — kopi, mie, gorengan bisa habis. Beli di tombol Beli Stok.</p>'
+    +'<p>🛠️ <b>Upgrade</b> bangku, tenda, wifi, TV bola, sampai rekrut anak warkop. Warkopmu berubah bentuk!</p>'
+    +'<p>😎 Hati-hati ada <b>preman malak</b>, pelanggan ngutang, hujan deras, dan Satpol PP. Untungnya ada nobar bola dan <b>food vlogger</b> yang bisa bikin warkopmu viral!</p>'
+    +'<p>🎁 Klaim <b>hadiah login harian</b> tiap hari dan selesaikan misi buat bonus uang.</p>'
+    +'</div><button class="btn orange big" type="button" id="btn-how-ok" style="width:100%">Siap, Gas Main!</button>');
+  bindClose();
+  $("btn-how-ok").addEventListener("click",closeSheet);
+}
+/* ---------------- bagikan ---------------- */
+function shareGame(){
+  var text="☕ Warkop \""+(S.name||"Kita")+"\" level "+S.level+" rating "+S.rating.toFixed(1).replace(".",",")+"⭐ di Game Warkop! Berani buka warkopmu sendiri?";
+  if(navigator.share){
+    navigator.share({title:"Game Warkop",text:text}).catch(function(){});
+  }else if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("📋 Teks bagikan tersalin! Tempel di mana saja.")},
+      function(){toast(text)});
+  }else toast(text);
+}
+/* ---------------- musik latar (WebAudio) ---------------- */
+var audioCtx=null,musicTimer=null,noteIdx=0;
+var MELODY=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,659.25,783.99,880,783.99,659.25,587.33,523.25];
+function playNote(){
+  if(!audioCtx)return;
+  var t=audioCtx.currentTime;
+  var osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type="triangle";osc.frequency.value=MELODY[noteIdx%MELODY.length];noteIdx++;
+  gain.gain.setValueAtTime(0.0001,t);
+  gain.gain.exponentialRampToValueAtTime(0.06,t+0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start(t);osc.stop(t+0.6);
+  if(noteIdx%4===0){ /* bass lembut */
+    var b=audioCtx.createOscillator(),bg=audioCtx.createGain();
+    b.type="sine";b.frequency.value=130.81;
+    bg.gain.setValueAtTime(0.0001,t);
+    bg.gain.exponentialRampToValueAtTime(0.045,t+0.04);
+    bg.gain.exponentialRampToValueAtTime(0.0001,t+1.4);
+    b.connect(bg);bg.connect(audioCtx.destination);b.start(t);b.stop(t+1.5);
+  }
+}
+function setMusic(on){
+  S.musik=on;save();renderHUD();
+  if(on){
+    try{
+      if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+      clearInterval(musicTimer);playNote();
+      musicTimer=setInterval(playNote,460);
+      toast("🎵 Musik latar nyala — santai kayak di warkop.");
+    }catch(e){toast("🎵 Musik tidak didukung di browser ini.")}
+  }else{
+    clearInterval(musicTimer);musicTimer=null;
+    toast("🔇 Musik mati.");
+  }
+}
+/* ---------------- login Google (tampilan; sambungkan Firebase saat deploy) ---------------- */
+function loginGoogle(){
+  /* TODO deploy: ganti isi fungsi ini dengan Firebase Auth
+     (signInWithPopup GoogleAuthProvider), lalu simpan progres per akun. */
+  if(S.google){toast("✅ Kamu sudah masuk dengan Google.");return}
+  S.google=true;save();renderPortal();
+  toast("✅ Masuk dengan Google berhasil! Progresmu tersimpan.");
+}
+/* ---------------- inisialisasi ---------------- */
+function init(){
+  load();
+  $("logo-cup").innerHTML=cupLogo();
+  $("art-warkop").innerHTML=portalArt("warkop");
+  $("art-bimbel").innerHTML=portalArt("bimbel");
+  $("art-bengkel").innerHTML=portalArt("bengkel");
+  $("art-ternak").innerHTML=portalArt("ternak");
+  $("setup-art").innerHTML=portalArt("warkop");
+  var ideas=["Kopi Senja","Warkop Begadang","Kopi Darat 88","Warkop Pojok","Kopi Klotok","Warkop Anak Rantau","Senja Berkah","Kopi Tikungan"];
+  $("name-ideas").innerHTML=ideas.map(function(n){
+    return '<button type="button" data-idea="'+esc(n)+'">'+esc(n)+'</button>'}).join("");
+  $("name-ideas").querySelectorAll("[data-idea]").forEach(function(b){
+    b.addEventListener("click",function(){$("input-name").value=b.getAttribute("data-idea");$("input-name").focus()});
+  });
+  renderPortal();renderHUD();
+  $("btn-google").addEventListener("click",loginGoogle);
+  $("btn-daily").addEventListener("click",openDaily);
+  $("btn-rank-portal").addEventListener("click",openRank);
+  $("btn-share-portal").addEventListener("click",shareGame);
+  $("btn-how").addEventListener("click",openHow);
+  $("btn-reset").addEventListener("click",function(){
+    openSheet(sheetHead("Mulai Ulang?","Semua progres warkopmu akan dihapus dan mulai dari nol lagi.")
+      +'<div class="choice-col"><button class="btn orange" type="button" id="btn-reset-yes">Ya, hapus & mulai ulang</button>'
+      +'<button class="btn cream" type="button" id="btn-reset-no">Batal, sayang progresnya</button></div>');
+    bindClose();
+    $("btn-reset-no").addEventListener("click",closeSheet);
+    $("btn-reset-yes").addEventListener("click",function(){
+      try{localStorage.removeItem(SAVE_KEY)}catch(e){}
+      S=freshState();G=null;closeSheet();renderPortal();showView("portal");
+      toast("🔄 Progres dihapus. Mulai dari gerobak lagi!");
+    });
+  });
+  $("btn-play").addEventListener("click",function(){
+    if(!S.started||!S.name){
+      $("input-name").value=S.name||"";
+      $("btn-start-night").textContent="Buka Warkop Malam Ini";
+      showView("setup");
+    }else startNight();
+  });
+  $("btn-setup-back").addEventListener("click",function(){
+    if(G&&!G.over){showView("game");renderAll()}
+    else{renderPortal();showView("portal")}
+  });
+  $("btn-start-night").addEventListener("click",function(){
+    var name=$("input-name").value.trim();
+    if(!name){toast("✏️ Isi nama warkopmu dulu ya!");$("input-name").focus();return}
+    var isRename=S.started&&G&&!G.over;
+    S.name=name;S.started=true;save();
+    if(isRename){showView("game");renderAll();toast("✏️ Nama warkop diganti jadi \""+name+"\"")}
+    else startNight();
+  });
+  $("input-name").addEventListener("keydown",function(e){
+    if(e.key==="Enter")$("btn-start-night").click();
+  });
+  $("btn-shop").addEventListener("click",openShop);
+  $("btn-stock").addEventListener("click",openStock);
+  $("btn-missions").addEventListener("click",openMissions);
+  $("btn-decor").addEventListener("click",openDecor);
+  $("btn-music").addEventListener("click",function(){setMusic(!S.musik)});
+  $("btn-santai").addEventListener("click",function(){
+    S.santai=!S.santai;save();renderHUD();
+    toast(S.santai?"🐢 Mode santai ON — malam lebih panjang, pelanggan lebih sabar.":"⚡ Mode normal — lebih menantang!");
+  });
+  $("btn-pause").addEventListener("click",function(){
+    if(!G)return;
+    G.paused=!G.paused;
+    $("btn-pause").textContent=G.paused?"▶️":"⏸️";
+    toast(G.paused?"⏸️ Jeda. Tarik napas dulu.":"▶️ Lanjut jualan!");
+  });
+  $("btn-home").addEventListener("click",function(){
+    openSheet(sheetHead("Pulang ke Portal?","Malam ini belum selesai. Progres warkop tetap tersimpan, tapi malam ini dianggap selesai.")
+      +'<div class="choice-col"><button class="btn orange" type="button" id="btn-home-yes">Ya, tutup warkop malam ini</button>'
+      +'<button class="btn cream" type="button" id="btn-home-no">Lanjut jualan saja</button></div>');
+    bindClose();
+    $("btn-home-no").addEventListener("click",closeSheet);
+    $("btn-home-yes").addEventListener("click",function(){
+      closeSheet();
+      if(G&&!G.over)endNight();else{renderPortal();showView("portal")}
+    });
+  });
+  $("overlay").addEventListener("click",function(e){
+    if(e.target===$("overlay")&&!(G&&G.over))closeSheet();
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&$("overlay").classList.contains("on")&&!(G&&G.over))closeSheet();
+  });
+  window.__gameBooted=true;
+  if(S.started&&dailyAvailable()){
+    setTimeout(function(){toast("🎁 Hadiah login harian menunggumu di portal!")},800);
+  }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
+else init();
+</script>
+</body>
+</html>
